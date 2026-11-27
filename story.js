@@ -1,0 +1,138 @@
+/* Crumb Seal story engine for the Fry Box and Boxes & Bowls pages.
+   Same rules as the home page: the story screen is a locked sequence, one scroll gesture moves one step,
+   steps play at a stop-motion frame rate, and after the last step the next scroll releases the page.
+   Clicking the story screen makes the sticker-style rip. Nothing moves on its own. */
+window.CS = (() => {
+  const FPS = 12;
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const now = () => performance.now();
+  const clamp = (v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  const pop = k => { if(k<=0) return 0; if(k>=1) return 1; return [0,.35,1.25,.88,1.06,1][Math.min(5,Math.floor(k*6))]; };
+  const ease = k => k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  const hump = k => Math.sin(Math.PI*clamp(k));
+  const rnd = a => (Math.random()*2-1)*a;
+
+  /* stepped tweens */
+  const tw = {};
+  function setT(n,to,dur=500,delay=0){ if(tw[n] && tw[n].to===to) return; const c=val(n); tw[n]={from:c,to,t0:now()+(REDUCED?0:delay),dur:REDUCED?1:dur}; }
+  function jump(n,to){ tw[n]={from:to,to,t0:0,dur:1}; }
+  function val(n){ const t=tw[n]; if(!t) return 0; const k=clamp((now()-t.t0)/t.dur); return t.from+(t.to-t.from)*k; }
+
+  const atTop = () => scrollY <= 2;
+
+  /* steps: pos = scroll distance of each step in "full scrolls" (½ allowed) */
+  function steps({pos, onStep, start=0}){
+    const UNIT=160, LAST=pos.length-1;
+    let cur=start, g=null;
+    const release=()=>scrollTo({top:innerHeight, behavior:REDUCED?'auto':'smooth'});
+    function goTo(i){ i=Math.max(0,Math.min(LAST,i)); if(i===cur) return; const prev=cur; cur=i; onStep(cur,prev); }
+    function feed(dy){
+      const t=now();
+      if(!g || t-g.t>220) g={start:cur,acc:0,t,released:false};
+      g.t=t; g.acc+=dy;
+      const p0=pos[g.start], want=clamp(p0+g.acc/UNIT,p0-1,p0+1);
+      if(g.acc>0){
+        if(g.start===LAST){ if(!g.released && g.acc>UNIT*.35){ g.released=true; release(); } return; }
+        let i=g.start; while(i<LAST && pos[i+1]<=want+.12 && pos[i+1]-p0<=1.001) i++;
+        if(i>cur) goTo(i);
+      } else {
+        let i=g.start; while(i>0 && pos[i-1]>=want-.12 && p0-pos[i-1]<=1.001) i--;
+        if(i<cur) goTo(i);
+      }
+    }
+    addEventListener('wheel', e=>{
+      if(!atTop()) return;
+      e.preventDefault();
+      feed(e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?innerHeight:1));
+    }, {passive:false});
+    let ty=null;
+    addEventListener('touchstart', e=>{ ty=e.touches[0].clientY; }, {passive:true});
+    addEventListener('touchmove', e=>{ if(ty===null||!atTop()) return; const y=e.touches[0].clientY; e.preventDefault(); feed((ty-y)*2.2); ty=y; }, {passive:false});
+    addEventListener('touchend', ()=>{ ty=null; g=null; });
+    addEventListener('keydown', e=>{
+      if(!atTop() || e.target.closest('input,textarea,button,a,[role=button]')) return;
+      const fwd=['ArrowDown','PageDown',' '].includes(e.key), back=['ArrowUp','PageUp'].includes(e.key);
+      if(!fwd&&!back) return; e.preventDefault();
+      if(fwd){ if(cur===LAST) release(); else goTo(cur+1); } else goTo(cur-1);
+    });
+    onStep(cur,-1);
+    return { get cur(){return cur;}, goTo, LAST };
+  }
+
+  /* crumbs */
+  const layer=document.getElementById('crumbs'); let crumbs=[];
+  const colors=['#FFD12E','#FFFDF6','#3ED6A0'];
+  function crumb(x,y,vx,vy,life){
+    if(crumbs.length>70) crumbs.shift().el.remove();
+    const el=document.createElement('div'); el.className='crumb';
+    const s=5+Math.random()*7; el.style.width=el.style.height=s+'px';
+    el.style.background=colors[(Math.random()*3)|0]; el.style.transform=`translate(${x}px,${y}px)`;
+    layer.appendChild(el); crumbs.push({el,x,y,vx,vy,r:Math.random()*90,life});
+  }
+  function burst(x,y,n){ for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=4+Math.random()*8; crumb(x,y,Math.cos(a)*v,Math.sin(a)*v-5,14+((Math.random()*9)|0)); } }
+
+  /* the rip, like the sticker's rip line */
+  const rl=document.getElementById('cracks'), NS='http://www.w3.org/2000/svg';
+  let rips=[];
+  const GAP=[0,0,4,8,11,11,11,9,7,5,4,4,4], DOTS=[1,1,.6,.2,0,0,0,0,0,0,0,0,0], OP=[1,1,1,1,1,1,1,1,1,1,.7,.4,.15];
+  function ripAt(x,y,n=14){
+    const L=95+Math.random()*35, ang=(Math.random()-.5)*70;
+    const g=document.createElementNS(NS,'g'); g.setAttribute('transform',`translate(${x} ${y}) rotate(${ang.toFixed(1)})`);
+    const slit=document.createElementNS(NS,'path'); slit.setAttribute('fill','rgba(14,30,92,.62)'); slit.setAttribute('stroke','#FFFDF6'); slit.setAttribute('stroke-width','1.6'); slit.setAttribute('stroke-linejoin','round');
+    const perf=document.createElementNS(NS,'path'); perf.setAttribute('d',`M${-L/2},0 H${L/2}`); perf.setAttribute('fill','none');
+    perf.setAttribute('stroke','#FFFDF6'); perf.setAttribute('stroke-width','2.4'); perf.setAttribute('stroke-linecap','round'); perf.setAttribute('stroke-dasharray','0.1 6');
+    g.append(slit,perf); rl.appendChild(g); rips.push({g,slit,perf,L,f:0,x,y,ang,n});
+  }
+  function drawRip(r){
+    const gap=GAP[r.f], half=r.L/2, xs=[]; for(let x=-half;x<=half+.01;x+=2.5) xs.push(x);
+    const tooth=x=>{ const m=((x+half)%10+10)%10; return (m>2.5&&m<7.5)?2.4:0; };
+    const w=x=>gap/2*(.62+.38*(1-Math.pow(x/half,2))), o=Math.min(1,gap/3);
+    const up=xs.map(x=>[x,-w(x)-tooth(x)*o]), dn=xs.map(x=>[x,w(x)-tooth(x)*o+2.4*o]);
+    const f=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+    if(gap>0){
+      const rE=Math.max(1,(dn[dn.length-1][1]-up[up.length-1][1])/2), rS=Math.max(1,(dn[0][1]-up[0][1])/2);
+      let d='M'+f(up[0])+up.slice(1).map(p=>' L'+f(p)).join('');
+      d+=` A${rE.toFixed(1)},${rE.toFixed(1)} 0 0 1 ${f(dn[dn.length-1])}`+dn.slice(0,-1).reverse().map(p=>' L'+f(p)).join('');
+      d+=` A${rS.toFixed(1)},${rS.toFixed(1)} 0 0 1 ${f(up[0])} Z`;
+      r.slit.setAttribute('d',d);
+    } else r.slit.setAttribute('d','M0,0');
+    r.perf.setAttribute('opacity',DOTS[r.f]); r.g.setAttribute('opacity',OP[r.f]);
+  }
+  addEventListener('pointerdown', e=>{
+    if(e.button!==0 || REDUCED || !atTop()) return;
+    if(e.target.closest('a,button,input,textarea,label,nav,[role=button],.no-rip')) return;
+    ripAt(e.clientX,e.clientY);
+  });
+
+  /* the story screen scrolls away with the page */
+  const stage=document.getElementById('stage');
+  const onScroll=()=>{ stage.style.transform='translateY('+(-Math.min(scrollY,innerHeight*1.2))+'px)'; };
+  addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll);
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+
+  /* mouse position for parallax */
+  const mouse={x:.5,y:.5};
+  addEventListener('pointermove', e=>{ mouse.x=e.clientX/innerWidth; mouse.y=e.clientY/innerHeight; }, {passive:true});
+
+  /* nav items drop in once */
+  function navIn(k){ document.querySelectorAll('nav .ni').forEach((a,i)=>{ const v=pop(clamp(k*1.6-.3-i*.15)); a.style.opacity=v?1:0; a.style.transform=`translateY(${(1-v)*-30}px)`; a.style.pointerEvents=v?'auto':'none'; }); }
+
+  function loop(render){
+    const tick=()=>{
+      try{
+        if(innerWidth && innerHeight) render();
+        crumbs=crumbs.filter(c=>{ c.vy+=2.2; c.x+=c.vx; c.y+=c.vy; c.r+=37; c.life--; c.el.style.transform=`translate(${c.x}px,${c.y}px) rotate(${c.r}deg)`; c.el.style.opacity=c.life<4?.4:1; if(c.life<=0){c.el.remove();return false} return true; });
+        rips=rips.filter(k=>{
+          if(k.f>=GAP.length){ k.g.remove(); return false; }
+          drawRip(k);
+          if(k.f===2){ const a=k.ang*Math.PI/180; for(let i=0;i<k.n;i++){ const t=(Math.random()-.5)*k.L*.6; crumb(k.x+Math.cos(a)*t,k.y+Math.sin(a)*t,(Math.random()-.5)*7,-5-Math.random()*7,14+((Math.random()*8)|0)); } }
+          k.f++; return true;
+        });
+      }catch(err){ console.error(err); }
+      setTimeout(tick,1000/FPS);
+    };
+    scrollTo(0,0); onScroll(); tick();
+  }
+
+  return { setT, jump, val, pop, ease, hump, clamp, rnd, steps, loop, burst, crumb, navIn, mouse, atTop, REDUCED, now };
+})();

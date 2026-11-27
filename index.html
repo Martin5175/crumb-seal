@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crumb Seal · Zero bites in transit.</title>
+<style>
+@font-face{font-family:'Russo One';src:url(fonts/russo.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter;font-weight:200;src:url(fonts/inter-200.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-500.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-700.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-800.woff2) format('woff2');font-display:swap}
+:root{--blue:#2350F0;--deep:#1B3FC4;--yellow:#FFD12E;--cream:#FFFDF6;--mint:#3ED6A0;--ink:#0E1E5C}
+*{box-sizing:border-box}
+html{background:var(--blue)}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--cream);background:var(--blue);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:'Russo One',Inter,sans-serif;font-weight:400;margin:0}
+#runway{height:100vh;height:100svh}
+html,body{overscroll-behavior-y:none}
+#dots{transition:opacity .3s}
+.finale{position:relative;z-index:2}
+#cracks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;overflow:visible}
+#logoLink{display:block;cursor:pointer}
+#logoLink:focus-visible{outline:3px solid var(--mint);outline-offset:6px;border-radius:6px}
+#subA{display:inline-block;white-space:nowrap}
+#ripline{display:inline-block;align-self:flex-start;transform-origin:0 70%}
+
+/* ---------- the stage ---------- */
+#stage{position:fixed;inset:0;overflow:hidden;z-index:1;background:var(--blue);will-change:transform}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#logoWrap{position:absolute;left:0;top:0;transform-origin:0 0;z-index:5;cursor:pointer}
+#logoWrap svg{display:block;width:100%;height:auto;overflow:visible}
+.boil{will-change:translate,rotate}
+
+nav{position:absolute;top:0;left:0;right:0;height:88px;display:flex;align-items:center;justify-content:flex-end;gap:28px;padding:0 5vw;z-index:6}
+nav a.btn{text-decoration:none;font-weight:700;font-size:16px;background:var(--yellow);color:var(--blue);padding:13px 22px;border-radius:12px}
+nav a.btn:hover{text-decoration:none;background:#fff}
+
+
+#dots{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:6}
+#dots button{width:12px;height:12px;border-radius:3px;border:2px solid var(--cream);background:transparent;padding:0;cursor:pointer;opacity:.75}
+#dots button[aria-current="step"]{background:var(--yellow);border-color:var(--yellow);opacity:1}
+#dots button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
+#copy{position:absolute;left:6vw;top:17vh;max-width:min(560px,44vw);z-index:4;display:flex;flex-direction:column;gap:20px;pointer-events:none}
+#copy .kicker{font-weight:800;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow)}
+#copy h1{font-size:clamp(46px,6.6vw,104px);line-height:.98}
+#copy h1 .y{color:var(--yellow)}
+#copy p{margin:0;font-size:clamp(18px,1.7vw,26px);line-height:1.35;max-width:30ch}
+#copy .rip{font-family:'Russo One';font-size:clamp(30px,3vw,44px);color:var(--yellow)}
+#copy .ctas{display:flex;gap:14px;flex-wrap:wrap;pointer-events:auto}
+.word{display:inline-block;opacity:0;transform-origin:50% 90%}
+.cta{display:inline-block;text-decoration:none;font-weight:800;font-size:18px;padding:16px 26px;border-radius:14px;background:var(--yellow);color:var(--blue)}
+.cta.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
+.cta:hover{background:#fff;color:var(--blue)}
+.cta:focus-visible,nav a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.fade{opacity:0}
+
+#bag{position:absolute;left:0;top:0;z-index:3;transform-origin:50% 100%;pointer-events:auto;cursor:grab}
+#bag img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#bagDisc{position:absolute;left:0;top:0;z-index:2;border-radius:50%;background:var(--cream);box-shadow:0 10px 0 rgba(14,30,92,.18)}
+
+#crumbs{position:fixed;inset:0;pointer-events:none;z-index:50}
+.crumb{position:absolute;width:8px;height:8px;border-radius:2px;background:var(--yellow)}
+
+/* ---------- after the trip ---------- */
+section.panel{padding:120px 6vw;position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font-weight:800;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+#closeup{background:var(--yellow);color:var(--ink)}
+#closeup .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center}
+#closeup h2{font-size:clamp(40px,5vw,76px);line-height:1;color:var(--blue)}
+#closeup p{font-size:20px;line-height:1.5;max-width:34ch;margin:0}
+.curl{display:block;width:100%;height:auto;margin-top:18px}
+.kraft{background:#C99A64;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px),radial-gradient(rgba(60,30,0,.06) 1px,transparent 1px);background-size:7px 7px,11px 11px;border-radius:28px;padding:34px 24px 26px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 18px 0 rgba(14,30,92,.14)}
+#stickerBtn{background:none;border:0;padding:0;cursor:pointer;display:block}
+#stickerBtn svg{display:block;height:min(52vh,440px);width:auto}
+#stickerBtn:focus-visible{outline:3px solid var(--blue);outline-offset:6px;border-radius:8px}
+.riplabel{font-weight:800;font-size:16px;color:#3B2410;text-align:center}
+.stack{display:flex;flex-direction:column;gap:20px}
+
+#ride{background:var(--blue)}
+#ride h2{font-size:clamp(38px,4.6vw,68px);line-height:1}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.step{background:var(--cream);color:var(--ink);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px;min-height:300px}
+.step .n{font-family:'Russo One';font-size:20px;color:var(--blue)}
+.step h3{font-size:34px;color:var(--blue)}
+.step p{margin:0;font-size:18px;line-height:1.5}
+.step .ico{height:96px;display:flex;align-items:flex-end}
+.step .ico img{height:96px;width:auto;display:block}
+.step .ico svg{width:84px;height:84px}
+
+#pack{background:var(--deep);padding-left:0;padding-right:0;overflow:hidden}
+#pack .wrap{padding:0 6vw}
+#pack h2{font-size:clamp(38px,4.6vw,68px);line-height:1}
+.marquee{margin-top:56px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:36px;width:max-content;animation:slide 46s linear infinite;padding:10px 0;will-change:transform}
+@keyframes slide{to{transform:translateX(calc(-50% - 18px))}}
+.prod{width:280px;flex:none;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.shape{position:relative;width:260px;height:260px;display:flex;align-items:center;justify-content:center}
+.shape::before{content:"";position:absolute;inset:18px;background:var(--c);border-radius:var(--r);transform:rotate(var(--t))}
+.shape img{position:relative;max-width:236px;max-height:214px;width:auto;height:auto;filter:drop-shadow(0 12px 10px rgba(14,30,92,.28))}
+.prod h3{font-size:26px}
+.prod p{margin:0;font-size:16px;line-height:1.45;max-width:24ch;opacity:.9}
+
+#kitchens{background:var(--yellow);color:var(--ink)}
+#kitchens .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:start}
+#kitchens h2{font-size:clamp(44px,6vw,96px);line-height:1;color:var(--blue)}
+#kitchens .lead{font-size:21px;margin:20px 0 0;max-width:30ch;line-height:1.45}
+form.box{background:var(--cream);border-radius:28px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:18px;box-shadow:0 18px 0 rgba(14,30,92,.14)}
+form.box .full{grid-column:1/-1}
+form.box label{min-width:0;display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:15px;color:var(--ink)}
+form.box input,form.box textarea{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;font-weight:400;padding:14px 16px;border-radius:12px;border:2px solid #D9D3C3;background:#fff;color:var(--ink);min-height:48px}
+form.box textarea{min-height:110px;resize:vertical}
+form.box input:focus,form.box textarea:focus{outline:none;border-color:var(--blue)}
+form.box button{grid-column:1/-1;justify-self:start;font:inherit;font-weight:800;font-size:18px;padding:16px 28px;border-radius:14px;border:0;background:var(--blue);color:var(--cream);cursor:pointer;min-height:52px}
+form.box button:hover{background:var(--ink)}
+form.box button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.formnote{grid-column:1/-1;margin:0;font-size:13px;color:#5B5547}
+.thanks{background:var(--cream);border-radius:28px;padding:40px;box-shadow:0 18px 0 rgba(14,30,92,.14)}
+.thanks h3{font-size:36px;color:var(--blue)}
+.thanks p{font-size:18px;line-height:1.5;margin:12px 0 0}
+
+@media (max-width:820px){
+  #copy{left:6vw;right:6vw;top:13vh;max-width:none}
+  nav a:not(.btn){display:none}
+  #closeup .grid,.steps,#kitchens .grid,form.box{grid-template-columns:1fr}
+  #dots{right:10px}
+}
+@media (prefers-reduced-motion:reduce){ .boil{translate:none!important;rotate:none!important} }
+
+/* nav: Packaging menu */
+nav .ni{opacity:0;transform:translateY(-30px)}
+nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
+.dd{position:relative}
+.dd-btn{font:inherit;font-weight:700;font-size:16px;color:var(--cream);background:none;border:0;padding:10px 4px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px}
+.dd-btn svg{width:12px;height:12px;transition:transform .2s}
+.dd-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.dd-btn:hover{text-decoration:underline;text-underline-offset:4px}
+.dd-btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
+.dd-menu{position:absolute;right:-20px;top:calc(100% + 10px);list-style:none;margin:0;padding:10px;background:var(--cream);border-radius:20px;min-width:270px;box-shadow:0 14px 0 rgba(14,30,92,.22);display:flex;flex-direction:column;gap:4px;z-index:20}
+.dd-menu[hidden]{display:none}
+.dd-menu a{display:flex;align-items:center;gap:14px;padding:8px 12px 8px 8px;border-radius:14px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px;min-height:56px}
+.dd-menu a img{width:44px;height:44px;object-fit:contain;background:#F1ECDD;border-radius:10px;padding:3px}
+.dd-menu a:hover,.dd-menu a:focus-visible{background:var(--yellow);outline:none}
+.dd-menu a[aria-current="page"]{box-shadow:inset 0 0 0 2px var(--blue)}
+
+/* footer */
+.site-foot{background:var(--ink);color:var(--cream);padding:64px 6vw 48px;display:flex;flex-direction:column;gap:44px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;max-width:1180px;width:100%;margin:0 auto}
+.foot-brand svg{height:30px;width:auto;display:block}
+.foot-brand p{margin:14px 0 0;font-size:16px;opacity:.85}
+.site-foot h4{margin:0 0 14px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.site-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.site-foot ul a{text-decoration:none;font-size:16px;color:var(--cream)}
+.site-foot ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.foot-seal{margin-top:22px;zoom:.8}   /* the seal draws itself at a fixed size; zoom on this wrapper makes it a little smaller */
+.foot-seal .horizon-alumni-seal a{color:var(--cream);font-size:14px}
+@media (max-width:820px){ .foot-grid{grid-template-columns:1fr} nav .ni:not(.btn):not(.dd){display:none} }
+
+.prod{color:inherit;text-decoration:none}
+.prod:hover h3{text-decoration:underline;text-underline-offset:5px}
+.prod:focus-visible{outline:3px solid var(--yellow);outline-offset:6px;border-radius:20px}
+
+.step .art{position:relative;height:190px;border-radius:18px;overflow:hidden;margin:-14px -14px 6px}
+.step .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.step .art .art-bag{position:absolute;left:50%;bottom:12px;height:150px;width:auto;transform:translateX(-50%);filter:drop-shadow(0 10px 6px rgba(14,30,92,.3))}
+</style>
+</head>
+<body>
+
+<div id="stage" aria-live="polite">
+  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g id="pBack">
+      <g id="hillYellow" class="boil"><path d="M600,960 L680,800 L990,560 L1170,640 L1680,300 L1680,960 Z" fill="#FFD12E" stroke="#FFD12E" stroke-width="40" stroke-linejoin="round"/></g>
+      <g id="hillBlue" class="boil"><path d="M-80,960 L-80,800 L260,740 L540,850 L600,960 Z" fill="#1B3FC4" stroke="#1B3FC4" stroke-width="30" stroke-linejoin="round"/></g>
+      <g id="mintBit" class="boil"><rect x="1390" y="210" width="44" height="44" rx="10" fill="#3ED6A0" transform="rotate(14 1412 232)"/><rect x="1460" y="150" width="22" height="22" rx="6" fill="#FFFDF6" transform="rotate(-20 1471 161)"/><rect x="560" y="640" width="26" height="26" rx="7" fill="#FFFDF6" transform="rotate(28 573 653)"/></g>
+    </g>
+    <g id="routeG">
+      <path id="route" d="M230,812 C420,812 470,720 640,728 C810,736 880,800 1030,770 C1120,752 1150,700 1236,690" fill="none" stroke="#FFFDF6" stroke-width="7" stroke-dasharray="18 13" stroke-linecap="round"/>
+    </g>
+    <g id="house">
+      <g class="boil">
+        <rect x="1190" y="470" width="20" height="60" fill="#1B3FC4"/>
+        <path d="M1100,560 L1250,450 L1400,560 Z" fill="#1B3FC4" stroke="#1B3FC4" stroke-width="14" stroke-linejoin="round"/>
+        <rect x="1120" y="556" width="260" height="160" rx="6" fill="#FFFDF6"/>
+        <rect x="1296" y="590" width="54" height="50" rx="5" fill="#2350F0"/>
+        <path d="M1323,590 V640 M1296,615 H1350" stroke="#FFFDF6" stroke-width="5"/>
+        <rect x="1210" y="610" width="64" height="106" rx="5" fill="#0E1E5C"/>
+        <g id="door"><rect x="1210" y="610" width="64" height="106" rx="5" fill="#3ED6A0"/><circle cx="1262" cy="666" r="5" fill="#0E1E5C"/></g>
+        <rect x="1100" y="712" width="300" height="12" rx="6" fill="#1B3FC4"/>
+      </g>
+      <g id="pin" opacity="0"><g transform="translate(1214,330)"><path d="M28,0 C12.5,0 0,12.5 0,28 C0,49 28,78 28,78 C28,78 56,49 56,28 C56,12.5 43.5,0 28,0 Z" fill="#2350F0" stroke="#FFFDF6" stroke-width="4"/><path d="M15,22 L28,12 L41,22 V40 H15 Z" fill="#FFFDF6"/><rect x="24" y="29" width="8" height="11" fill="#2350F0"/></g></g>
+      <g id="delivered" opacity="0"><rect x="1120" y="420" width="0" height="0"/></g>
+    </g>
+  </svg>
+
+  <div id="bagDisc" class="fade"></div>
+  <div id="bag" class="fade" role="img" aria-label="A takeout bag sealed with the Crumb Seal sticker"><img src="bag-sealed.webp" alt="" width="900" height="970"></div>
+
+  <nav aria-label="Main">
+    <a class="ni" href="#ride">The ride</a>
+    <div class="ni dd">
+      <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddMenu">Packaging <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="dd-menu" id="ddMenu" role="menu" hidden><li><a role="menuitem" href="index.html#home" aria-current="page" data-page="bag"><img src="p2/bag.webp" alt="" width="44" height="44"><span>Typical Bag</span></a></li><li><a role="menuitem" href="fries.html" data-page="fries"><img src="p2/fries.webp" alt="" width="44" height="44"><span>Fry Box</span></a></li><li><a role="menuitem" href="boxes.html" data-page="boxes"><img src="p2/box.webp" alt="" width="44" height="44"><span>Boxes & Bowls</span></a></li></ul>
+    </div>
+    <a class="ni btn" href="#kitchens">For kitchens</a>
+  </nav>
+
+  <div id="logoWrap"><a id="logoLink" href="#home" aria-label="Crumb Seal home"><svg viewBox="-4 -40 880 144" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><mask id="mHero" maskUnits="userSpaceOnUse" x="-200" y="-200" width="600" height="500"><rect x="-200" y="-200" width="600" height="500" fill="#fff"/><circle id="bite1" cx="62" cy="2" r="0" fill="#000"/><circle id="bite2" cx="59" cy="21" r="0" fill="#000"/></mask></defs><g id="Cgrp"><g mask="url(#mHero)"><path d="M64,14 H14 V86 H88" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><path d="M116,100 V14 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><rect class="lc" x="65.0" y="-17.0" width="10" height="10" rx="3.0" fill="#FFFDF6" transform="rotate(18 70 -12)"/><rect class="lc" x="80.5" y="-29.5" width="7" height="7" rx="2.1" fill="#FFFDF6" transform="rotate(-22 84 -26)"/><rect class="lc" x="55.5" y="-32.5" width="5" height="5" rx="1.5" fill="#FFFDF6" transform="rotate(40 58 -30)"/><g transform="translate(148,0)"><path d="M14,0 V86 H66 V0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(244,0)"><path d="M14,100 V14 H94 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M54,14 V64" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(368,0)"><path d="M14,14 H62 V50 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M14,50 H70 V86 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(502,0)"><path d="M80,14 H14 V50 H66 V86 H0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(598,0)"><path d="M78,14 H14 V86 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(702,0)"><path d="M14,100 V14 H66 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(798,0)"><path d="M14,0 V86 H74" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g id="tape" style="opacity:0"><path d="M631,38 H749 Q752,38 752,41 V59 Q752,62 749,62 H631 Q628,62 628,59 V41 Q628,38 631,38 Z" fill="#FFD12E" stroke="#2350F0" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M627.5,62.5 L627.5,54 L636,62.5 Z" fill="#2350F0"/><path d="M628,54 L636,54 L636,62 Z" fill="#ffffff" opacity="0.85"/><path d="M637,37.5 l2.5,4 l2.5,-4 Z" fill="#2350F0"/><path d="M639.5,50.0 H746" stroke="#2350F0" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.62" fill="none"/></g></svg></a></div>
+
+  <div id="copy">
+    <div class="kicker fade" id="kick">Leaving the kitchen, sealed.</div>
+    <h1 id="h1"><span class="word">First</span> <span class="word">bite</span> <span class="word y">rights.</span></h1>
+    <p id="sub"><span id="subA" style="opacity:0">Takeout packaging</span> <span class="word">that</span> <span class="word">stays</span> <span class="word">shut</span> <span class="word">till</span> <span class="word">it’s</span> <span class="word">yours.</span></p>
+    <div class="rip fade" id="ripline">Rip 2 Eat.</div>
+    <div class="ctas fade" id="ctas"><a class="cta" href="#closeup">See the seal</a><a class="cta ghost" href="#kitchens">For kitchens</a></div>
+  </div>
+
+  <div id="dots" role="group" aria-label="Story steps"></div>
+</div>
+
+<main>
+  <div id="runway"></div>
+
+  <div class="finale">
+    <section class="panel" id="closeup">
+      <div class="wrap grid">
+        <div class="stack">
+          <div class="eyebrow">The seal, up close</div>
+          <h2>One sticker. Two rips.</h2>
+          <p>The kitchen seals the fold and stamps the circle. Every sticker carries its own number, so a torn one can’t hide.</p>
+          <img class="curl" src="sticker-curl.webp" alt="The Crumb Seal sticker: store stamp, serial number, Zero bites in transit, and the Rip 2 Eat tab" width="1400" height="580" loading="lazy">
+        </div>
+        <div class="kraft">
+          <button id="stickerBtn" type="button" aria-label="Rip the seal the rest of the way" aria-pressed="false">
+            <span id="stPartial"><svg viewBox="-60 -16 200 440"  aria-hidden="true"><defs>
+<filter id="pash" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3a2a14" flood-opacity="0.28"/></filter>
+<filter id="pashs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#3a2a14" flood-opacity="0.25"/></filter>
+<filter id="palift" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="6" dy="16" stdDeviation="12" flood-color="#2b1d0c" flood-opacity="0.35"/></filter>
+<linearGradient id="pacurl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#F3F1EA"/><stop offset="1" stop-color="#E4E0D6"/></linearGradient>
+<linearGradient id="papaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F2EC"/></linearGradient>
+<linearGradient id="pakraft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3B086"/><stop offset="1" stop-color="#BF9A6B"/></linearGradient>
+<linearGradient id="paroll" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8E5DE"/><stop offset="0.5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9D5CC"/></linearGradient>
+</defs><g transform="translate(20,344) rotate(-12 40.0 36.0)"><g transform=""><path d="M8,0 L14.4,4.0 L20.8,0.0 L27.2,4.0 L33.6,0.0 L40.0,4.0 L46.4,0.0 L52.8,4.0 L59.2,0.0 L65.6,4.0 L72.0,0.0 L80,9 V72 H14 L0,58 V9 Z" fill="#fff" filter="url(#pash)"/><clipPath id="pak4"><path d="M8,0 L14.4,4.0 L20.8,0.0 L27.2,4.0 L33.6,0.0 L40.0,4.0 L46.4,0.0 L52.8,4.0 L59.2,0.0 L65.6,4.0 L72.0,0.0 L80,9 V72 H14 L0,58 V9 Z"/></clipPath><g clip-path="url(#pak4)"><rect x="-4" y="-6" width="88" height="84" fill="#FFD12E"/><defs><mask id="pamtb1" maskUnits="userSpaceOnUse" x="-200" y="-200" width="600" height="500"><rect x="-200" y="-200" width="600" height="500" fill="#fff"/><circle cx="62" cy="2" r="16" fill="#000"/><circle cx="59" cy="21" r="12" fill="#000"/></mask></defs><g transform="translate(24.4,16) scale(0.24)"><g mask="url(#pamtb1)"><path d="M64,14 H14 V86 H88" fill="none" stroke="#2350F0" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><path d="M116,100 V14 H78" fill="none" stroke="#2350F0" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><rect x="65.0" y="-17.0" width="10" height="10" rx="3.0" fill="#2350F0" transform="rotate(18 70 -12)"/><rect x="80.5" y="-29.5" width="7" height="7" rx="2.1" fill="#2350F0" transform="rotate(-22 84 -26)"/><rect x="55.5" y="-32.5" width="5" height="5" rx="1.5" fill="#2350F0" transform="rotate(40 58 -30)"/></g><text x="40.0" y="57" text-anchor="middle" fill="#2350F0" font-family="Inter, sans-serif" font-weight="800"><tspan font-size="10" letter-spacing="0.5">RIP</tspan><tspan font-size="12.5" font-weight="200" dx="1.6">2</tspan><tspan font-size="10" letter-spacing="0.5" dx="1.6">EAT</tspan></text></g><path d="M8,0 L14.4,4.0 L20.8,0.0 L27.2,4.0 L33.6,0.0 L40.0,4.0 L46.4,0.0 L52.8,4.0 L59.2,0.0 L65.6,4.0 L72.0,0.0 L80,9 V72 H14 L0,58 V9 Z" fill="none" stroke="#DDD8CC" stroke-width="1.2"/></g><g transform="translate(0,0)"><path d="M0,58 L14,72 L14,58 Z" fill="#000" opacity="0.12" transform="translate(1.5,1.5)"/><path d="M0,58 L14,72 L14,58 Z" fill="url(#pacurl)" stroke="#DDD8CC" stroke-width="1"/></g></g><g transform=""><path d="M0,0 H80 V291 L72,300 L65.9,296.0 L59.8,300.0 L53.6,296.0 L47.5,300.0 L41.4,300.0 L41.4,298.0 L44.0,297.0 L44.0,294.0 L41.4,293.0 L41.4,288.0 L44.0,287.0 L44.0,284.0 L41.4,283.0 L41.4,278.0 L44.0,277.0 L44.0,274.0 L41.4,273.0 L41.4,268.0 L44.0,267.0 L44.0,264.0 L41.4,263.0 L41.4,258.0 L44.0,257.0 L44.0,254.0 L41.4,253.0 L41.4,248.0 L44.0,247.0 L44.0,244.0 L41.4,243.0 L41.4,238.0 L44.0,237.0 L44.0,234.0 L41.4,233.0 L41.4,228.0 L44.0,227.0 L44.0,224.0 L41.4,223.0 L40.0,218 L38.6,220 L38.6,223.0 L41.2,224.0 L41.2,227.0 L38.6,228.0 L38.6,233.0 L41.2,234.0 L41.2,237.0 L38.6,238.0 L38.6,243.0 L41.2,244.0 L41.2,247.0 L38.6,248.0 L38.6,253.0 L41.2,254.0 L41.2,257.0 L38.6,258.0 L38.6,263.0 L41.2,264.0 L41.2,267.0 L38.6,268.0 L38.6,273.0 L41.2,274.0 L41.2,277.0 L38.6,278.0 L38.6,283.0 L41.2,284.0 L41.2,287.0 L38.6,288.0 L38.6,293.0 L41.2,294.0 L41.2,297.0 L38.6,298.0 L38.6,300 L32.5,296.0 L26.4,300.0 L20.2,296.0 L14.1,300.0 L8.0,300.0 L0,291 Z" fill="#fff" filter="url(#pash)"/><clipPath id="pak5"><path d="M0,0 H80 V291 L72,300 L65.9,296.0 L59.8,300.0 L53.6,296.0 L47.5,300.0 L41.4,300.0 L41.4,298.0 L44.0,297.0 L44.0,294.0 L41.4,293.0 L41.4,288.0 L44.0,287.0 L44.0,284.0 L41.4,283.0 L41.4,278.0 L44.0,277.0 L44.0,274.0 L41.4,273.0 L41.4,268.0 L44.0,267.0 L44.0,264.0 L41.4,263.0 L41.4,258.0 L44.0,257.0 L44.0,254.0 L41.4,253.0 L41.4,248.0 L44.0,247.0 L44.0,244.0 L41.4,243.0 L41.4,238.0 L44.0,237.0 L44.0,234.0 L41.4,233.0 L41.4,228.0 L44.0,227.0 L44.0,224.0 L41.4,223.0 L40.0,218 L38.6,220 L38.6,223.0 L41.2,224.0 L41.2,227.0 L38.6,228.0 L38.6,233.0 L41.2,234.0 L41.2,237.0 L38.6,238.0 L38.6,243.0 L41.2,244.0 L41.2,247.0 L38.6,248.0 L38.6,253.0 L41.2,254.0 L41.2,257.0 L38.6,258.0 L38.6,263.0 L41.2,264.0 L41.2,267.0 L38.6,268.0 L38.6,273.0 L41.2,274.0 L41.2,277.0 L38.6,278.0 L38.6,283.0 L41.2,284.0 L41.2,287.0 L38.6,288.0 L38.6,293.0 L41.2,294.0 L41.2,297.0 L38.6,298.0 L38.6,300 L32.5,296.0 L26.4,300.0 L20.2,296.0 L14.1,300.0 L8.0,300.0 L0,291 Z"/></clipPath><g clip-path="url(#pak5)"><rect x="-4" y="-4" width="88" height="308" fill="#2350F0"/><path d="M-6,310 L-6,262 L22,244 L46,254 L86,214 L86,310 Z" fill="#FFD12E" stroke="#FFD12E" stroke-width="10" stroke-linejoin="round"/><circle cx="40.0" cy="31" r="21" fill="#FFFDF6"/><circle cx="40.0" cy="31" r="17.5" fill="none" stroke="#2350F0" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.6"/><text x="40.0" y="29" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.2" font-weight="800" letter-spacing="0.6" fill="#2350F0" opacity="0.75">STORE</text><text x="40.0" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.2" font-weight="800" letter-spacing="0.6" fill="#2350F0" opacity="0.75">STAMP</text><text x="40.0" y="63" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="6" font-weight="700" letter-spacing="0.8" fill="#FFD12E">No. 004127</text><g transform="rotate(-90 40.0 154)"><text x="40.0" y="148" text-anchor="middle" font-family="'Russo One', Inter, sans-serif" font-size="23" fill="#FFFDF6">Zero bites</text><text x="40.0" y="174" text-anchor="middle" font-family="'Russo One', Inter, sans-serif" font-size="23" fill="#FFD12E">in transit.</text></g><path d="M40.0,8 V294" stroke="#FFFDF6" stroke-width="2" stroke-dasharray="2.6 7.4" stroke-linecap="round" opacity="0.5"/></g><path d="M0,0 H80 V291 L72,300 L65.9,296.0 L59.8,300.0 L53.6,296.0 L47.5,300.0 L41.4,300.0 L41.4,298.0 L44.0,297.0 L44.0,294.0 L41.4,293.0 L41.4,288.0 L44.0,287.0 L44.0,284.0 L41.4,283.0 L41.4,278.0 L44.0,277.0 L44.0,274.0 L41.4,273.0 L41.4,268.0 L44.0,267.0 L44.0,264.0 L41.4,263.0 L41.4,258.0 L44.0,257.0 L44.0,254.0 L41.4,253.0 L41.4,248.0 L44.0,247.0 L44.0,244.0 L41.4,243.0 L41.4,238.0 L44.0,237.0 L44.0,234.0 L41.4,233.0 L41.4,228.0 L44.0,227.0 L44.0,224.0 L41.4,223.0 L40.0,218 L38.6,220 L38.6,223.0 L41.2,224.0 L41.2,227.0 L38.6,228.0 L38.6,233.0 L41.2,234.0 L41.2,237.0 L38.6,238.0 L38.6,243.0 L41.2,244.0 L41.2,247.0 L38.6,248.0 L38.6,253.0 L41.2,254.0 L41.2,257.0 L38.6,258.0 L38.6,263.0 L41.2,264.0 L41.2,267.0 L38.6,268.0 L38.6,273.0 L41.2,274.0 L41.2,277.0 L38.6,278.0 L38.6,283.0 L41.2,284.0 L41.2,287.0 L38.6,288.0 L38.6,293.0 L41.2,294.0 L41.2,297.0 L38.6,298.0 L38.6,300 L32.5,296.0 L26.4,300.0 L20.2,296.0 L14.1,300.0 L8.0,300.0 L0,291 Z" fill="none" stroke="#DDD8CC" stroke-width="1.2"/></g></svg></span>
+            <span id="stRipped" hidden><svg viewBox="-60 -16 200 440"  aria-hidden="true"><defs>
+<filter id="rpsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3a2a14" flood-opacity="0.28"/></filter>
+<filter id="rpshs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#3a2a14" flood-opacity="0.25"/></filter>
+<filter id="rplift" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="6" dy="16" stdDeviation="12" flood-color="#2b1d0c" flood-opacity="0.35"/></filter>
+<linearGradient id="rpcurl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.55" stop-color="#F3F1EA"/><stop offset="1" stop-color="#E4E0D6"/></linearGradient>
+<linearGradient id="rppaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F2EC"/></linearGradient>
+<linearGradient id="rpkraft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3B086"/><stop offset="1" stop-color="#BF9A6B"/></linearGradient>
+<linearGradient id="rproll" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8E5DE"/><stop offset="0.5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9D5CC"/></linearGradient>
+</defs><g transform="translate(-16,6) rotate(7 40.0 0)"><path d="M0,0 L40.0,0 L40.0,3.0 L42.6,4.0 L42.6,7.0 L40.0,8.0 L40.0,13.0 L42.6,14.0 L42.6,17.0 L40.0,18.0 L40.0,23.0 L42.6,24.0 L42.6,27.0 L40.0,28.0 L40.0,33.0 L42.6,34.0 L42.6,37.0 L40.0,38.0 L40.0,43.0 L42.6,44.0 L42.6,47.0 L40.0,48.0 L40.0,53.0 L42.6,54.0 L42.6,57.0 L40.0,58.0 L40.0,63.0 L42.6,64.0 L42.6,67.0 L40.0,68.0 L40.0,73.0 L42.6,74.0 L42.6,77.0 L40.0,78.0 L40.0,83.0 L42.6,84.0 L42.6,87.0 L40.0,88.0 L40.0,93.0 L42.6,94.0 L42.6,97.0 L40.0,98.0 L40.0,103.0 L42.6,104.0 L42.6,107.0 L40.0,108.0 L40.0,113.0 L42.6,114.0 L42.6,117.0 L40.0,118.0 L40.0,123.0 L42.6,124.0 L42.6,127.0 L40.0,128.0 L40.0,133.0 L42.6,134.0 L42.6,137.0 L40.0,138.0 L40.0,143.0 L42.6,144.0 L42.6,147.0 L40.0,148.0 L40.0,153.0 L42.6,154.0 L42.6,157.0 L40.0,158.0 L40.0,163.0 L42.6,164.0 L42.6,167.0 L40.0,168.0 L40.0,173.0 L42.6,174.0 L42.6,177.0 L40.0,178.0 L40.0,183.0 L42.6,184.0 L42.6,187.0 L40.0,188.0 L40.0,193.0 L42.6,194.0 L42.6,197.0 L40.0,198.0 L40.0,203.0 L42.6,204.0 L42.6,207.0 L40.0,208.0 L40.0,213.0 L42.6,214.0 L42.6,217.0 L40.0,218.0 L40.0,223.0 L42.6,224.0 L42.6,227.0 L40.0,228.0 L40.0,233.0 L42.6,234.0 L42.6,237.0 L40.0,238.0 L40.0,243.0 L42.6,244.0 L42.6,247.0 L40.0,248.0 L40.0,253.0 L42.6,254.0 L42.6,257.0 L40.0,258.0 L40.0,263.0 L42.6,264.0 L42.6,267.0 L40.0,268.0 L40.0,273.0 L42.6,274.0 L42.6,277.0 L40.0,278.0 L40.0,283.0 L42.6,284.0 L42.6,287.0 L40.0,288.0 L40.0,293.0 L42.6,294.0 L42.6,297.0 L40.0,298.0 L40.0,300 L33.6,296.0 L27.2,300.0 L20.8,296.0 L14.4,300.0 L8.0,300.0 L0,291 Z" fill="#fff" filter="url(#rpsh)"/><clipPath id="rpk6"><path d="M0,0 L40.0,0 L40.0,3.0 L42.6,4.0 L42.6,7.0 L40.0,8.0 L40.0,13.0 L42.6,14.0 L42.6,17.0 L40.0,18.0 L40.0,23.0 L42.6,24.0 L42.6,27.0 L40.0,28.0 L40.0,33.0 L42.6,34.0 L42.6,37.0 L40.0,38.0 L40.0,43.0 L42.6,44.0 L42.6,47.0 L40.0,48.0 L40.0,53.0 L42.6,54.0 L42.6,57.0 L40.0,58.0 L40.0,63.0 L42.6,64.0 L42.6,67.0 L40.0,68.0 L40.0,73.0 L42.6,74.0 L42.6,77.0 L40.0,78.0 L40.0,83.0 L42.6,84.0 L42.6,87.0 L40.0,88.0 L40.0,93.0 L42.6,94.0 L42.6,97.0 L40.0,98.0 L40.0,103.0 L42.6,104.0 L42.6,107.0 L40.0,108.0 L40.0,113.0 L42.6,114.0 L42.6,117.0 L40.0,118.0 L40.0,123.0 L42.6,124.0 L42.6,127.0 L40.0,128.0 L40.0,133.0 L42.6,134.0 L42.6,137.0 L40.0,138.0 L40.0,143.0 L42.6,144.0 L42.6,147.0 L40.0,148.0 L40.0,153.0 L42.6,154.0 L42.6,157.0 L40.0,158.0 L40.0,163.0 L42.6,164.0 L42.6,167.0 L40.0,168.0 L40.0,173.0 L42.6,174.0 L42.6,177.0 L40.0,178.0 L40.0,183.0 L42.6,184.0 L42.6,187.0 L40.0,188.0 L40.0,193.0 L42.6,194.0 L42.6,197.0 L40.0,198.0 L40.0,203.0 L42.6,204.0 L42.6,207.0 L40.0,208.0 L40.0,213.0 L42.6,214.0 L42.6,217.0 L40.0,218.0 L40.0,223.0 L42.6,224.0 L42.6,227.0 L40.0,228.0 L40.0,233.0 L42.6,234.0 L42.6,237.0 L40.0,238.0 L40.0,243.0 L42.6,244.0 L42.6,247.0 L40.0,248.0 L40.0,253.0 L42.6,254.0 L42.6,257.0 L40.0,258.0 L40.0,263.0 L42.6,264.0 L42.6,267.0 L40.0,268.0 L40.0,273.0 L42.6,274.0 L42.6,277.0 L40.0,278.0 L40.0,283.0 L42.6,284.0 L42.6,287.0 L40.0,288.0 L40.0,293.0 L42.6,294.0 L42.6,297.0 L40.0,298.0 L40.0,300 L33.6,296.0 L27.2,300.0 L20.8,296.0 L14.4,300.0 L8.0,300.0 L0,291 Z"/></clipPath><g clip-path="url(#rpk6)"><rect x="-4" y="-4" width="88" height="308" fill="#2350F0"/><path d="M-6,310 L-6,262 L22,244 L46,254 L86,214 L86,310 Z" fill="#FFD12E" stroke="#FFD12E" stroke-width="10" stroke-linejoin="round"/><circle cx="40.0" cy="31" r="21" fill="#FFFDF6"/><circle cx="40.0" cy="31" r="17.5" fill="none" stroke="#2350F0" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.6"/><text x="40.0" y="29" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.2" font-weight="800" letter-spacing="0.6" fill="#2350F0" opacity="0.75">STORE</text><text x="40.0" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.2" font-weight="800" letter-spacing="0.6" fill="#2350F0" opacity="0.75">STAMP</text><text x="40.0" y="63" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="6" font-weight="700" letter-spacing="0.8" fill="#FFD12E">No. 004127</text><g transform="rotate(-90 40.0 154)"><text x="40.0" y="148" text-anchor="middle" font-family="'Russo One', Inter, sans-serif" font-size="23" fill="#FFFDF6">Zero bites</text><text x="40.0" y="174" text-anchor="middle" font-family="'Russo One', Inter, sans-serif" font-size="23" fill="#FFD12E">in transit.</text></g><path d="M40.0,8 V294" stroke="#FFFDF6" stroke-width="2" stroke-dasharray="2.6 7.4" stroke-linecap="round" opacity="0.5"/></g><path d="M0,0 L40.0,0 L40.0,3.0 L42.6,4.0 L42.6,7.0 L40.0,8.0 L40.0,13.0 L42.6,14.0 L42.6,17.0 L40.0,18.0 L40.0,23.0 L42.6,24.0 L42.6,27.0 L40.0,28.0 L40.0,33.0 L42.6,34.0 L42.6,37.0 L40.0,38.0 L40.0,43.0 L42.6,44.0 L42.6,47.0 L40.0,48.0 L40.0,53.0 L42.6,54.0 L42.6,57.0 L40.0,58.0 L40.0,63.0 L42.6,64.0 L42.6,67.0 L40.0,68.0 L40.0,73.0 L42.6,74.0 L42.6,77.0 L40.0,78.0 L40.0,83.0 L42.6,84.0 L42.6,87.0 L40.0,88.0 L40.0,93.0 L42.6,94.0 L42.6,97.0 L40.0,98.0 L40.0,103.0 L42.6,104.0 L42.6,107.0 L40.0,108.0 L40.0,113.0 L42.6,114.0 L42.6,117.0 L40.0,118.0 L40.0,123.0 L42.6,124.0 L42.6,127.0 L40.0,128.0 L40.0,133.0 L42.6,134.0 L42.6,137.0 L40.0,138.0 L40.0,143.0 L42.6,144.0 L42.6,147.0 L40.0,148.0 L40.0,153.0 L42.6,154.0 L42.6,157.0 L40.0,158.0 L40.0,163.0 L42.6,164.0 L42.6,167.0 L40.0,168.0 L40.0,173.0 L42.6,174.0 L42.6,177.0 L40.0,178.0 L40.0,183.0 L42.6,184.0 L42.6,187.0 L40.0,188.0 L40.0,193.0 L42.6,194.0 L42.6,197.0 L40.0,198.0 L40.0,203.0 L42.6,204.0 L42.6,207.0 L40.0,208.0 L40.0,213.0 L42.6,214.0 L42.6,217.0 L40.0,218.0 L40.0,223.0 L42.6,224.0 L42.6,227.0 L40.0,228.0 L40.0,233.0 L42.6,234.0 L42.6,237.0 L40.0,238.0 L40.0,243.0 L42.6,244.0 L42.6,247.0 L40.0,248.0 L40.0,253.0 L42.6,254.0 L42.6,257.0 L40.0,258.0 L40.0,263.0 L42.6,264.0 L42.6,267.0 L40.0,268.0 L40.0,273.0 L42.6,274.0 L42.6,277.0 L40.0,278.0 L40.0,283.0 L42.6,284.0 L42.6,287.0 L40.0,288.0 L40.0,293.0 L42.6,294.0 L42.6,297.0 L40.0,298.0 L40.0,300 L33.6,296.0 L27.2,300.0 L20.8,296.0 L14.4,300.0 L8.0,300.0 L0,291 Z" fill="none" stroke="#DDD8CC" stroke-width="1.2"/></g><g transform="translate(16,6) rotate(-7 40.0 0)"><path d="M40.0,0 L80,0 V291 L72,300 L65.6,296.0 L59.2,300.0 L52.8,296.0 L46.4,300.0 L40.0,300.0 L40.0,300 L40.0,298.0 L42.6,297.0 L42.6,294.0 L40.0,293.0 L40.0,288.0 L42.6,287.0 L42.6,284.0 L40.0,283.0 L40.0,278.0 L42.6,277.0 L42.6,274.0 L40.0,273.0 L40.0,268.0 L42.6,267.0 L42.6,264.0 L40.0,263.0 L40.0,258.0 L42.6,257.0 L42.6,254.0 L40.0,253.0 L40.0,248.0 L42.6,247.0 L42.6,244.0 L40.0,243.0 L40.0,238.0 L42.6,237.0 L42.6,234.0 L40.0,233.0 L40.0,228.0 L42.6,227.0 L42.6,224.0 L40.0,223.0 L40.0,218.0 L42.6,217.0 L42.6,214.0 L40.0,213.0 L40.0,208.0 L42.6,207.0 L42.6,204.0 L40.0,203.0 L40.0,198.0 L42.6,197.0 L42.6,194.0 L40.0,193.0 L40.0,188.0 L42.6,187.0 L42.6,184.0 L40.0,183.0 L40.0,178.0 L42.6,177.0 L42.6,174.0 L40.0,173.0 L40.0,168.0 L42.6,167.0 L42.6,164.0 L40.0,163.0 L40.0,158.0 L42.6,157.0 L42.6,154.0 L40.0,153.0 L40.0,148.0 L42.6,147.0 L42.6,144.0 L40.0,143.0 L40.0,138.0 L42.6,137.0 L42.6,134.0 L40.0,133.0 L40.0,128.0 L42.6,127.0 L42.6,124.0 L40.0,123.0 L40.0,118.0 L42.6,117.0 L42.6,114.0 L40.0,113.0 L40.0,108.0 L42.6,107.0 L42.6,104.0 L40.0,103.0 L40.0,98.0 L42.6,97.0 L42.6,94.0 L40.0,93.0 L40.0,88.0 L42.6,87.0 L42.6,84.0 L40.0,83.0 L40.0,78.0 L42.6,77.0 L42.6,74.0 L40.0,73.0 L40.0,68.0 L42.6,67.0 L42.6,64.0 L40.0,63.0 L40.0,58.0 L42.6,57.0 L42.6,54.0 L40.0,53.0 L40.0,48.0 L42.6,47.0 L42.6,44.0 L40.0,43.0 L40.0,38.0 L42.6,37.0 L42.6,34.0 L40.0,33.0 L40.0,28.0 L42.6,27.0 L42.6,24.0 L40.0,23.0 L40.0,18.0 L42.6,17.0 L42.6,14.0 L40.0,13.0 L40.0,8.0 L42.6,7.0 L42.6,4.0 L40.0,3.0 L40.0,0 Z" fill="#fff" filter="url(#rpsh)"/><clipPath id="rpk7"><path d="M40.0,0 L80,0 V291 L72,300 L65.6,296.0 L59.2,300.0 L52.8,296.0 L46.4,300.0 L40.0,300.0 L40.0,300 L40.0,298.0 L42.6,297.0 L42.6,294.0 L40.0,293.0 L40.0,288.0 L42.6,287.0 L42.6,284.0 L40.0,283.0 L40.0,278.0 L42.6,277.0 L42.6,274.0 L40.0,273.0 L40.0,268.0 L42.6,267.0 L42.6,264.0 L40.0,263.0 L40.0,258.0 L42.6,257.0 L42.6,254.0 L40.0,253.0 L40.0,248.0 L42.6,247.0 L42.6,244.0 L40.0,243.0 L40.0,238.0 L42.6,237.0 L42.6,234.0 L40.0,233.0 L40.0,228.0 L42.6,227.0 L42.6,224.0 L40.0,223.0 L40.0,218.0 L42.6,217.0 L42.6,214.0 L40.0,213.0 L40.0,208.0 L42.6,207.0 L42.6,204.0 L40.0,203.0 L40.0,198.0 L42.6,197.0 L42.6,194.0 L40.0,193.0 L40.0,188.0 L42.6,187.0 L42.6,184.0 L40.0,183.0 L40.0,178.0 L42.6,177.0 L42.6,174.0 L40.0,173.0 L40.0,168.0 L42.6,167.0 L42.6,164.0 L40.0,163.0 L40.0,158.0 L42.6,157.0 L42.6,154.0 L40.0,153.0 L40.0,148.0 L42.6,147.0 L42.6,144.0 L40.0,143.0 L40.0,138.0 L42.6,137.0 L42.6,134.0 L40.0,133.0 L40.0,128.0 L42.6,127.0 L42.6,124.0 L40.0,123.0 L40.0,118.0 L42.6,117.0 L42.6,114.0 L40.0,113.0 L40.0,108.0 L42.6,107.0 L42.6,104.0 L40.0,103.0 L40.0,98.0 L42.6,97.0 L42.6,94.0 L40.0,93.0 L40.0,88.0 L42.6,87.0 L42.6,84.0 L40.0,83.0 L40.0,78.0 L42.6,77.0 L42.6,74.0 L40.0,73.0 L40.0,68.0 L42.6,67.0 L42.6,64.0 L40.0,63.0 L40.0,58.0 L42.6,57.0 L42.6,54.0 L40.0,53.0 L40.0,48.0 L42.6,47.0 L42.6,44.0 L40.0,43.0 L40.0,38.0 L42.6,37.0 L42.6,34.0 L40.0,33.0 L40.0,28.0 L42.6,27.0 L42.6,24.0 L40.0,23.0 L40.0,18.0 L42.6,17.0 L42.6,14.0 L40.0,13.0 L40.0,8.0 L42.6,7.0 L42.6,4.0 L40.0,3.0 L40.0,0 Z"/></clipPath><g clip-path="url(#rpk7)"><rect x="-4" y="-4" width="88" height="308" fill="#2350F0"/><path d="M-6,310 L-6,262 L22,244 L46,254 L86,214 L86,310 Z" fill="#FFD12E" stroke="#FFD12E" stroke-width="10" stroke-linejoin="round"/><circle cx="40.0" cy="31" r="21" fill="#FFFDF6"/><circle cx="40.0" cy="31" r="17.5" fill="none" stroke="#2350F0" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.6"/><text x="40.0" y="29" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.2" font-weight="800" letter-spacing="0.6" fill="#2350F0" opacity="0.75">STORE</text><text x="40.0" y="36" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.2" font-weight="800" letter-spacing="0.6" fill="#2350F0" opacity="0.75">STAMP</text><text x="40.0" y="63" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="6" font-weight="700" letter-spacing="0.8" fill="#FFD12E">No. 004127</text><g transform="rotate(-90 40.0 154)"><text x="40.0" y="148" text-anchor="middle" font-family="'Russo One', Inter, sans-serif" font-size="23" fill="#FFFDF6">Zero bites</text><text x="40.0" y="174" text-anchor="middle" font-family="'Russo One', Inter, sans-serif" font-size="23" fill="#FFD12E">in transit.</text></g><path d="M40.0,8 V294" stroke="#FFFDF6" stroke-width="2" stroke-dasharray="2.6 7.4" stroke-linecap="round" opacity="0.5"/></g><path d="M40.0,0 L80,0 V291 L72,300 L65.6,296.0 L59.2,300.0 L52.8,296.0 L46.4,300.0 L40.0,300.0 L40.0,300 L40.0,298.0 L42.6,297.0 L42.6,294.0 L40.0,293.0 L40.0,288.0 L42.6,287.0 L42.6,284.0 L40.0,283.0 L40.0,278.0 L42.6,277.0 L42.6,274.0 L40.0,273.0 L40.0,268.0 L42.6,267.0 L42.6,264.0 L40.0,263.0 L40.0,258.0 L42.6,257.0 L42.6,254.0 L40.0,253.0 L40.0,248.0 L42.6,247.0 L42.6,244.0 L40.0,243.0 L40.0,238.0 L42.6,237.0 L42.6,234.0 L40.0,233.0 L40.0,228.0 L42.6,227.0 L42.6,224.0 L40.0,223.0 L40.0,218.0 L42.6,217.0 L42.6,214.0 L40.0,213.0 L40.0,208.0 L42.6,207.0 L42.6,204.0 L40.0,203.0 L40.0,198.0 L42.6,197.0 L42.6,194.0 L40.0,193.0 L40.0,188.0 L42.6,187.0 L42.6,184.0 L40.0,183.0 L40.0,178.0 L42.6,177.0 L42.6,174.0 L40.0,173.0 L40.0,168.0 L42.6,167.0 L42.6,164.0 L40.0,163.0 L40.0,158.0 L42.6,157.0 L42.6,154.0 L40.0,153.0 L40.0,148.0 L42.6,147.0 L42.6,144.0 L40.0,143.0 L40.0,138.0 L42.6,137.0 L42.6,134.0 L40.0,133.0 L40.0,128.0 L42.6,127.0 L42.6,124.0 L40.0,123.0 L40.0,118.0 L42.6,117.0 L42.6,114.0 L40.0,113.0 L40.0,108.0 L42.6,107.0 L42.6,104.0 L40.0,103.0 L40.0,98.0 L42.6,97.0 L42.6,94.0 L40.0,93.0 L40.0,88.0 L42.6,87.0 L42.6,84.0 L40.0,83.0 L40.0,78.0 L42.6,77.0 L42.6,74.0 L40.0,73.0 L40.0,68.0 L42.6,67.0 L42.6,64.0 L40.0,63.0 L40.0,58.0 L42.6,57.0 L42.6,54.0 L40.0,53.0 L40.0,48.0 L42.6,47.0 L42.6,44.0 L40.0,43.0 L40.0,38.0 L42.6,37.0 L42.6,34.0 L40.0,33.0 L40.0,28.0 L42.6,27.0 L42.6,24.0 L40.0,23.0 L40.0,18.0 L42.6,17.0 L42.6,14.0 L40.0,13.0 L40.0,8.0 L42.6,7.0 L42.6,4.0 L40.0,3.0 L40.0,0 Z" fill="none" stroke="#DDD8CC" stroke-width="1.2"/></g></svg></span>
+          </button>
+          <div class="riplabel" id="ripLabel">Tab’s off. Click to rip it the rest of the way.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="ride">
+      <div class="wrap">
+        <div class="eyebrow" style="color:var(--yellow)">Counter to door</div>
+        <h2 style="margin-top:14px">Sealed at the counter.<br>Opened at the door.</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="art"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="kSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E7EC"/><stop offset="1" stop-color="#A9B1BB"/></linearGradient></defs>
+  <rect width="320" height="190" fill="#FFD12E"/>
+  <g opacity=".35" fill="none" stroke="#FFFDF6" stroke-width="1.5"><rect x="2" y="4" width="30" height="20" rx="2"/><rect x="2" y="26" width="30" height="20" rx="2"/><rect x="2" y="48" width="30" height="20" rx="2"/><rect x="2" y="70" width="30" height="20" rx="2"/><rect x="2" y="92" width="30" height="20" rx="2"/><rect x="2" y="114" width="30" height="20" rx="2"/><rect x="2" y="136" width="30" height="20" rx="2"/><rect x="34" y="4" width="30" height="20" rx="2"/><rect x="34" y="26" width="30" height="20" rx="2"/><rect x="34" y="48" width="30" height="20" rx="2"/><rect x="34" y="70" width="30" height="20" rx="2"/><rect x="34" y="92" width="30" height="20" rx="2"/><rect x="34" y="114" width="30" height="20" rx="2"/><rect x="34" y="136" width="30" height="20" rx="2"/><rect x="66" y="4" width="30" height="20" rx="2"/><rect x="66" y="26" width="30" height="20" rx="2"/><rect x="66" y="48" width="30" height="20" rx="2"/><rect x="66" y="70" width="30" height="20" rx="2"/><rect x="66" y="92" width="30" height="20" rx="2"/><rect x="66" y="114" width="30" height="20" rx="2"/><rect x="66" y="136" width="30" height="20" rx="2"/><rect x="98" y="4" width="30" height="20" rx="2"/><rect x="98" y="26" width="30" height="20" rx="2"/><rect x="98" y="48" width="30" height="20" rx="2"/><rect x="98" y="70" width="30" height="20" rx="2"/><rect x="98" y="92" width="30" height="20" rx="2"/><rect x="98" y="114" width="30" height="20" rx="2"/><rect x="98" y="136" width="30" height="20" rx="2"/><rect x="130" y="4" width="30" height="20" rx="2"/><rect x="130" y="26" width="30" height="20" rx="2"/><rect x="130" y="48" width="30" height="20" rx="2"/><rect x="130" y="70" width="30" height="20" rx="2"/><rect x="130" y="92" width="30" height="20" rx="2"/><rect x="130" y="114" width="30" height="20" rx="2"/><rect x="130" y="136" width="30" height="20" rx="2"/><rect x="162" y="4" width="30" height="20" rx="2"/><rect x="162" y="26" width="30" height="20" rx="2"/><rect x="162" y="48" width="30" height="20" rx="2"/><rect x="162" y="70" width="30" height="20" rx="2"/><rect x="162" y="92" width="30" height="20" rx="2"/><rect x="162" y="114" width="30" height="20" rx="2"/><rect x="162" y="136" width="30" height="20" rx="2"/><rect x="194" y="4" width="30" height="20" rx="2"/><rect x="194" y="26" width="30" height="20" rx="2"/><rect x="194" y="48" width="30" height="20" rx="2"/><rect x="194" y="70" width="30" height="20" rx="2"/><rect x="194" y="92" width="30" height="20" rx="2"/><rect x="194" y="114" width="30" height="20" rx="2"/><rect x="194" y="136" width="30" height="20" rx="2"/><rect x="226" y="4" width="30" height="20" rx="2"/><rect x="226" y="26" width="30" height="20" rx="2"/><rect x="226" y="48" width="30" height="20" rx="2"/><rect x="226" y="70" width="30" height="20" rx="2"/><rect x="226" y="92" width="30" height="20" rx="2"/><rect x="226" y="114" width="30" height="20" rx="2"/><rect x="226" y="136" width="30" height="20" rx="2"/><rect x="258" y="4" width="30" height="20" rx="2"/><rect x="258" y="26" width="30" height="20" rx="2"/><rect x="258" y="48" width="30" height="20" rx="2"/><rect x="258" y="70" width="30" height="20" rx="2"/><rect x="258" y="92" width="30" height="20" rx="2"/><rect x="258" y="114" width="30" height="20" rx="2"/><rect x="258" y="136" width="30" height="20" rx="2"/><rect x="290" y="4" width="30" height="20" rx="2"/><rect x="290" y="26" width="30" height="20" rx="2"/><rect x="290" y="48" width="30" height="20" rx="2"/><rect x="290" y="70" width="30" height="20" rx="2"/><rect x="290" y="92" width="30" height="20" rx="2"/><rect x="290" y="114" width="30" height="20" rx="2"/><rect x="290" y="136" width="30" height="20" rx="2"/></g>
+  <path d="M146,0 h28 v22 h-28z" fill="#1B3FC4"/><path d="M112,22 h96 l18,30 h-132z" fill="#1B3FC4"/><rect x="94" y="50" width="132" height="6" rx="3" fill="#0E1E5C"/>
+  <rect x="16" y="58" width="80" height="6" rx="3" fill="#1B3FC4"/>
+  <rect x="22" y="36" width="16" height="22" rx="4" fill="#2350F0"/><rect x="44" y="30" width="16" height="28" rx="4" fill="#3ED6A0"/><rect x="66" y="40" width="22" height="18" rx="4" fill="#FFFDF6"/>
+  <rect x="224" y="40" width="82" height="5" rx="2.5" fill="url(#kSteel)"/>
+  <g transform="rotate(-4 246 46)"><rect x="234" y="44" width="26" height="36" rx="2" fill="#FFFDF6"/><rect x="238" y="52" width="16" height="3" fill="#2350F0"/><rect x="238" y="58" width="12" height="2" fill="#B9B3A3"/><rect x="238" y="62" width="14" height="2" fill="#B9B3A3"/></g>
+  <g transform="rotate(5 284 46)"><rect x="272" y="44" width="26" height="36" rx="2" fill="#FFFDF6"/><rect x="276" y="52" width="16" height="3" fill="#2350F0"/><rect x="276" y="58" width="12" height="2" fill="#B9B3A3"/></g>
+  <rect x="26" y="118" width="54" height="34" rx="6" fill="#0E1E5C"/><rect x="20" y="112" width="66" height="8" rx="4" fill="#1B3FC4"/>
+  <path d="M40,104 q-6,-10 0,-20 q6,-10 0,-20 M60,104 q-6,-10 0,-20 q6,-10 0,-20" fill="none" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  <rect x="250" y="126" width="48" height="26" rx="5" fill="#2350F0"/><rect x="256" y="120" width="36" height="8" rx="4" fill="#FFFDF6"/>
+  <rect x="0" y="150" width="320" height="40" fill="url(#kSteel)"/><rect x="0" y="150" width="320" height="3" fill="#fff"/>
+</svg><img class="art-bag" src="p2/bag.webp" alt=""></div>
+            <div class="n">01</div><h3>Seal it</h3>
+            <p>The kitchen folds the bag, sticks the seal across the fold and stamps the circle.</p>
+          </div>
+          <div class="step">
+            <div class="art"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="320" height="190" fill="#3ED6A0"/>
+  <circle cx="270" cy="40" r="22" fill="#FFD12E"/>
+  <rect x="236" y="70" width="10" height="10" rx="2.5" fill="#FFFDF6" transform="rotate(16 241 75)"/>
+  <rect x="0" y="152" width="320" height="38" fill="#1B3FC4"/>
+  <path d="M0,171 H320" stroke="#FFFDF6" stroke-width="4" stroke-dasharray="14 10"/>
+  <path d="M14,98 h34 M4,114 h40 M18,130 h26" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(0 -2)">
+    <path d="M62,72 Q62,64 70,64 H198 Q206,64 210,70 L246,112 Q250,116 250,122 V146 Q250,152 244,152 H68 Q62,152 62,146 Z" fill="#2350F0"/>
+    <path d="M204,74 L236,112 H204 Z" fill="#FFFDF6"/>
+    <rect x="62" y="122" width="188" height="10" fill="#FFD12E"/>
+    <g transform="translate(82 82) scale(.32)"><path d="M64,14 H14 V86 H88" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round"/><path d="M116,100 V14 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round"/><rect x="65" y="-17" width="10" height="10" rx="3" fill="#FFFDF6"/></g>
+    <text x="120" y="105" font-family="'Russo One',Inter,sans-serif" font-size="12" fill="#FFFDF6">CRUMB SEAL</text>
+    <rect x="240" y="128" width="12" height="8" rx="2" fill="#FFD12E"/>
+    <circle cx="104" cy="152" r="17" fill="#0E1E5C"/><circle cx="104" cy="152" r="7" fill="#FFFDF6"/>
+    <circle cx="214" cy="152" r="17" fill="#0E1E5C"/><circle cx="214" cy="152" r="7" fill="#FFFDF6"/>
+  </g>
+</svg></div>
+            <div class="n">02</div><h3>Ride it</h3>
+            <p>Zero bites in transit. A numbered seal shows if anyone got in on the way.</p>
+          </div>
+          <div class="step">
+            <div class="art"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><clipPath id="c3friesClip"><rect x="-140" y="-520" width="280" height="300"/></clipPath></defs>
+  <rect width="320" height="190" fill="#2350F0"/>
+  <path d="M230,-10 L340,-10 L340,120 L290,80 L250,96 Z" fill="#FFD12E"/>
+  <rect x="0" y="170" width="320" height="20" fill="#1B3FC4"/>
+  <g transform="translate(150 182) scale(.37)"><g id="c3cup">
+    <ellipse cx="0" cy="4" rx="96" ry="12" fill="#0E1E5C" opacity=".22"/>
+    <path d="M-104,-252 L-99,-302 Q0,-318 99,-302 L104,-252 Z" fill="#9C6B37"/>
+    <g clip-path="url(#c3friesClip)"><g id="c3friesWrap" transform=""><g id="c3fries"><g transform="rotate(-5.9 -80 -232)"><rect x="-88.5" y="-365" width="17" height="133" rx="5" fill="#EFA92E" stroke="#D68E1F" stroke-width="1.5"/><rect x="-85.5" y="-361" width="4" height="119" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(-0.6 -62 -232)"><rect x="-70.5" y="-375" width="17" height="143" rx="5" fill="#F4B93E" stroke="#D68E1F" stroke-width="1.5"/><rect x="-67.5" y="-371" width="4" height="129" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(-13.0 -44 -232)"><rect x="-52.5" y="-355" width="17" height="123" rx="5" fill="#F4B93E" stroke="#D68E1F" stroke-width="1.5"/><rect x="-49.5" y="-351" width="4" height="109" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(1.5 -26 -232)"><rect x="-34.5" y="-375" width="17" height="143" rx="5" fill="#EFA92E" stroke="#D68E1F" stroke-width="1.5"/><rect x="-31.5" y="-371" width="4" height="129" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(9.0 -8 -232)"><rect x="-16.5" y="-368" width="17" height="136" rx="5" fill="#F4B93E" stroke="#D68E1F" stroke-width="1.5"/><rect x="-13.5" y="-364" width="4" height="122" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(-8.3 10 -232)"><rect x="1.5" y="-353" width="17" height="121" rx="5" fill="#F4B93E" stroke="#D68E1F" stroke-width="1.5"/><rect x="4.5" y="-349" width="4" height="107" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(-4.2 28 -232)"><rect x="19.5" y="-384" width="17" height="152" rx="5" fill="#EFA92E" stroke="#D68E1F" stroke-width="1.5"/><rect x="22.5" y="-380" width="4" height="138" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(9.8 46 -232)"><rect x="37.5" y="-361" width="17" height="129" rx="5" fill="#F4B93E" stroke="#D68E1F" stroke-width="1.5"/><rect x="40.5" y="-357" width="4" height="115" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(-8.6 64 -232)"><rect x="55.5" y="-366" width="17" height="134" rx="5" fill="#F4B93E" stroke="#D68E1F" stroke-width="1.5"/><rect x="58.5" y="-362" width="4" height="120" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(9.9 80 -232)"><rect x="71.5" y="-351" width="17" height="119" rx="5" fill="#EFA92E" stroke="#D68E1F" stroke-width="1.5"/><rect x="74.5" y="-347" width="4" height="105" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(9.0 -52 -240)"><rect x="-60.5" y="-374" width="17" height="134" rx="5" fill="#F4B93E" stroke="#D68E1F" stroke-width="1.5"/><rect x="-57.5" y="-370" width="4" height="120" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(-10.1 -14 -240)"><rect x="-22.5" y="-370" width="17" height="130" rx="5" fill="#F4B93E" stroke="#D68E1F" stroke-width="1.5"/><rect x="-19.5" y="-366" width="4" height="116" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(3.8 22 -240)"><rect x="13.5" y="-376" width="17" height="136" rx="5" fill="#EFA92E" stroke="#D68E1F" stroke-width="1.5"/><rect x="16.5" y="-372" width="4" height="122" rx="2" fill="#FFD77A" opacity=".7"/></g><g transform="rotate(-12.4 56 -240)"><rect x="47.5" y="-381" width="17" height="141" rx="5" fill="#F4B93E" stroke="#D68E1F" stroke-width="1.5"/><rect x="50.5" y="-377" width="4" height="127" rx="2" fill="#FFD77A" opacity=".7"/></g></g></g></g>
+    <path id="c3body" d="M-105,-250 Q0,-206 105,-250 L82,-12 Q80,0 66,0 L-66,0 Q-80,0 -82,-12 Z" fill="#C99A64"/>
+    <path d="M42,-232 Q80,-240 105,-250 L82,-12 Q80,0 66,0 L28,0 Z" fill="#000" opacity=".07"/>
+    <rect x="-72" y="-10" width="144" height="10" rx="4" fill="#B07F48"/>
+    <g id="c3dock">
+      <path d="M-64,-152 L64,-152 L55,-76 L-55,-76 Z" fill="#D8AE78" stroke="#B07F48" stroke-width="1.5"/>
+      <path d="M-64,-152 L64,-152 L60,-142 L-60,-142 Z" fill="#9C6B37"/>
+      <g id="c3ketchup" opacity="0"><path d="M-59,-145 Q0,-158 59,-145 L58,-140 Q0,-131 -58,-140 Z" fill="#C8261B"/><path d="M-30,-148 Q-10,-153 10,-150" stroke="#FF8A7A" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+      <circle cx="0" cy="-112" r="15" fill="#C99A64" stroke="#B07F48" stroke-width="1.5"/>
+    </g>
+    <g id="c3stBot">
+      <path d="M28,-238 L30,-236 L34,-240 L38,-236 L42,-240 L46,-236 L50,-240 L54,-236 L58,-240 L62,-236 L66,-238 V-150 H28 Z" fill="#2350F0"/>
+      <text x="0" y="0" transform="translate(44 -158) rotate(-90)" font-family="'Russo One',Inter,sans-serif" font-size="11" fill="#FFFDF6">Zero bites</text>
+      <text x="0" y="0" transform="translate(57 -158) rotate(-90)" font-family="'Russo One',Inter,sans-serif" font-size="11" fill="#FFD12E">in transit.</text>
+      <path d="M28,-150 L28,-128 L40,-136 L47,-130 L66,-150 Z" fill="#FFD12E"/>
+      <path d="M28,-128 L40,-136 L47,-130 L66,-150 V-70 L62,-62 H28 Z" fill="#FFD12E"/>
+      <path d="M28,-96 L32,-92 L28,-88 Z M66,-96 L62,-92 L66,-88 Z" fill="#C99A64"/>
+      <rect x="38" y="-84" width="18" height="13" rx="2" fill="none" stroke="#2350F0" stroke-width="4"/>
+      <text x="47" y="-64.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="5.6" fill="#2350F0">RIP 2 EAT</text>
+      <path d="M28,-70 L28,-62 L35,-62 Z" fill="#fff" opacity=".9"/>
+    </g>
+    <g id="c3lid" transform="translate(0 -8) rotate(-34 -112 -262)">
+      <path d="M-112,-250 L-112,-300 Q-112,-340 -70,-342 L70,-342 Q112,-340 112,-300 L112,-250 Z" fill="#D8AE78"/>
+      <path d="M60,-342 Q112,-340 112,-300 L112,-250 L70,-250 Z" fill="#000" opacity=".06"/>
+      <rect x="-70" y="-330" width="20" height="50" rx="10" fill="#7A4A20"/><rect x="-36" y="-330" width="20" height="50" rx="10" fill="#7A4A20"/><rect x="-2" y="-330" width="20" height="50" rx="10" fill="#7A4A20" opacity=".9"/>
+      <rect x="-66" y="-322" width="12" height="34" rx="6" fill="#E9A23B" opacity=".55"/><rect x="-32" y="-322" width="12" height="34" rx="6" fill="#E9A23B" opacity=".55"/>
+      <rect x="-118" y="-268" width="236" height="34" rx="7" fill="#C99A64"/>
+      <rect x="-118" y="-268" width="236" height="5" rx="2.5" fill="#fff" opacity=".18"/>
+      <g id="c3stTop">
+      <path d="M28,-342 H66 V-238 L62,-236 L58,-240 L54,-236 L50,-240 L46,-236 L42,-240 L38,-236 L34,-240 L30,-236 L28,-238 Z" fill="#2350F0"/>
+      <circle cx="47" cy="-320" r="11" fill="#FFFDF6"/><circle cx="47" cy="-320" r="8.5" fill="none" stroke="#2350F0" stroke-width="1" stroke-dasharray="2 2"/>
+      <rect x="37" y="-302" width="20" height="3" rx="1.5" fill="#FFD12E"/>
+      <path d="M47,-296 V-242" stroke="#FFFDF6" stroke-width="1.6" stroke-dasharray="2 4" opacity=".7"/>
+    </g>
+    </g>
+    <g id="c3steam" opacity="0" fill="none" stroke="#FFFDF6" stroke-width="4" stroke-linecap="round">
+      <path d="M-40,-300 q-10,-18 0,-36 q10,-18 0,-36"/><path d="M0,-312 q-10,-18 0,-36 q10,-18 0,-36"/><path d="M40,-300 q-10,-18 0,-36 q10,-18 0,-36"/>
+    </g>
+  </g></g>
+  <path d="M232,120 l10,-10 m-4,22 l14,-4 m-8,18 l12,4" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+            <div class="n">03</div><h3>Rip 2 Eat</h3>
+            <p>Pull the tab, then rip up the middle. You’re the first one in.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="pack">
+      <div class="wrap">
+        <div class="eyebrow" style="color:var(--yellow)">Not just the seal</div>
+        <h2 style="margin-top:14px">The whole order, made to seal.</h2>
+      </div>
+      <div class="marquee" aria-label="Crumb Seal products">
+        <div class="track"><a class="prod" href="index.html#home"><span class="shape" style="--c:var(--cream);--r:50%;--t:0deg"><img src="p2/bag.webp" alt="" loading="lazy"></span><h3>Typical Bag</h3><p>Folded shut and sealed across the fold.</p></a><a class="prod" href="boxes.html#box"><span class="shape" style="--c:var(--yellow);--r:38px;--t:-6deg"><img src="p2/box.webp" alt="" loading="lazy"></span><h3>Takeout Box</h3><p>The seal runs over the lid. Closed till it’s yours.</p></a><a class="prod" href="fries.html"><span class="shape" style="--c:var(--mint);--r:60% 40% 55% 45% / 50% 55% 45% 50%;--t:0deg"><img src="p2/fries.webp" alt="" loading="lazy"></span><h3>Fry Box</h3><p>A vented lid, a dip dock and the seal.</p></a><a class="prod" href="boxes.html#bowl"><span class="shape" style="--c:var(--cream);--r:38px;--t:8deg"><img src="p2/bowls.webp" alt="" loading="lazy"></span><h3>Salad Bowl</h3><p>The lid flips over into a plate.</p></a><a class="prod" href="boxes.html#carton"><span class="shape" style="--c:var(--yellow);--r:50%;--t:0deg"><img src="p2/carton.webp" alt="" loading="lazy"></span><h3>Carry Carton</h3><p>A handle on top, the seal across it.</p></a><a class="prod" href="index.html#home" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--cream);--r:50%;--t:0deg"><img src="p2/bag.webp" alt="" loading="lazy"></span><h3>Typical Bag</h3><p>Folded shut and sealed across the fold.</p></a><a class="prod" href="boxes.html#box" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--yellow);--r:38px;--t:-6deg"><img src="p2/box.webp" alt="" loading="lazy"></span><h3>Takeout Box</h3><p>The seal runs over the lid. Closed till it’s yours.</p></a><a class="prod" href="fries.html" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--mint);--r:60% 40% 55% 45% / 50% 55% 45% 50%;--t:0deg"><img src="p2/fries.webp" alt="" loading="lazy"></span><h3>Fry Box</h3><p>A vented lid, a dip dock and the seal.</p></a><a class="prod" href="boxes.html#bowl" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--cream);--r:38px;--t:8deg"><img src="p2/bowls.webp" alt="" loading="lazy"></span><h3>Salad Bowl</h3><p>The lid flips over into a plate.</p></a><a class="prod" href="boxes.html#carton" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--yellow);--r:50%;--t:0deg"><img src="p2/carton.webp" alt="" loading="lazy"></span><h3>Carry Carton</h3><p>A handle on top, the seal across it.</p></a></div>
+      </div>
+    </section>
+
+    <section class="panel" id="kitchens">
+      <div class="wrap grid">
+        <div>
+          <h2>Your food, first.</h2>
+          <p class="lead">Packaging for kitchens that want the order to arrive the way it left. Tell us what you pack and we’ll get back to you.</p>
+        </div>
+        <div id="contactWrap">
+          <form class="box" id="contact" novalidate>
+            <label>Your name<input name="name" autocomplete="name" required></label>
+            <label>Restaurant or kitchen<input name="kitchen" autocomplete="organization" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+            <label class="full">What do you pack?<textarea name="msg" placeholder="Burgers, fries, bowls… roughly how many orders a week?"></textarea></label>
+            <button type="submit">Get Crumb Seal for your kitchen</button>
+            <p class="formnote">Preview: this form doesn’t send anything yet.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="index.html#home" aria-label="Crumb Seal home"><svg viewBox="-4 -40 880 144" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><mask id="mFoot" maskUnits="userSpaceOnUse" x="-200" y="-200" width="600" height="500"><rect x="-200" y="-200" width="600" height="500" fill="#fff"/><circle cx="62" cy="2" r="16" fill="#000"/><circle cx="59" cy="21" r="12" fill="#000"/></mask></defs><g><g mask="url(#mFoot)"><path d="M64,14 H14 V86 H88" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><path d="M116,100 V14 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><rect x="65.0" y="-17.0" width="10" height="10" rx="3.0" fill="#FFFDF6" transform="rotate(18 70 -12)"/><rect x="80.5" y="-29.5" width="7" height="7" rx="2.1" fill="#FFFDF6" transform="rotate(-22 84 -26)"/><rect x="55.5" y="-32.5" width="5" height="5" rx="1.5" fill="#FFFDF6" transform="rotate(40 58 -30)"/><g transform="translate(148,0)"><path d="M14,0 V86 H66 V0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(244,0)"><path d="M14,100 V14 H94 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M54,14 V64" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(368,0)"><path d="M14,14 H62 V50 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M14,50 H70 V86 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(502,0)"><path d="M80,14 H14 V50 H66 V86 H0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(598,0)"><path d="M78,14 H14 V86 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(702,0)"><path d="M14,100 V14 H66 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(798,0)"><path d="M14,0 V86 H74" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g><path d="M631,38 H749 Q752,38 752,41 V59 Q752,62 749,62 H631 Q628,62 628,59 V41 Q628,38 631,38 Z" fill="#FFD12E" stroke="#2350F0" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M627.5,62.5 L627.5,54 L636,62.5 Z" fill="#2350F0"/><path d="M628,54 L636,54 L636,62 Z" fill="#ffffff" opacity="0.85"/><path d="M637,37.5 l2.5,4 l2.5,-4 Z" fill="#2350F0"/><path d="M639.5,50.0 H746" stroke="#2350F0" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.62" fill="none"/></g></svg></a>
+          <p>Zero bites in transit.</p>
+          <div class="foot-seal">
+<!--
+  HORIZON ALUMNI SEAL
+  This company is a Horizon Navy graduate and a member of Horizon Alumni.
+
+  About Horizon Navy: an independent marketing and creative direction company
+  (horizonnavy.com). It builds a business's marketing, trains the team to run it,
+  and stays close for the big moments.
+
+  About Horizon Alumni: the graduate community for companies that have completed
+  the Clear Horizon Path with Horizon Navy. The seal is earned at graduation.
+
+  How to use: paste this whole block in the website footer, unchanged.
+  Style: set data-theme to "transparent" (recommended), "dark" or "light".
+-->
+<div class="horizon-alumni-seal" data-theme="dark">
+  <a href="https://www.horizonnavy.com/horizon-alumni">We're a proud Horizon Alumni graduate. Our marketing was built with Horizon Navy.</a>
+</div>
+<script async src="https://www.horizonnavy.com/seal/embed.js"></script>
+<!-- Preview only: the line above can't load horizonnavy.com inside this preview, so a copy of the same script is loaded here. Leave this out on the real site. -->
+<script async src="seal-embed.js"></script>
+          </div>
+        </div>
+        <div>
+          <h4>Packaging</h4>
+          <ul>
+            <li><a href="index.html#home">Typical Bag</a></li>
+            <li><a href="fries.html">Fry Box</a></li>
+            <li><a href="boxes.html">Boxes &amp; Bowls</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Crumb Seal</h4>
+          <ul>
+            <li><a href="index.html#closeup">The seal, up close</a></li>
+            <li><a href="index.html#ride">Counter to door</a></li>
+            <li><a href="index.html#pack">All products</a></li>
+            <li><a href="#kitchens">For kitchens</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<div id="crumbs" aria-hidden="true"></div>
+<svg id="cracks" aria-hidden="true"></svg>
+
+<script>
+
+/* shared: Packaging menu + contact box */
+(() => {
+  const btn=document.querySelector('.dd-btn'), menu=document.getElementById('ddMenu');
+  if(btn && menu){
+    const set=o=>{ btn.setAttribute('aria-expanded',o); menu.hidden=!o; };
+    btn.addEventListener('click',e=>{ e.stopPropagation(); set(menu.hidden); if(!menu.hidden) menu.querySelector('a').focus(); });
+    document.addEventListener('click',e=>{ if(!menu.hidden && !e.target.closest('.dd')) set(false); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !menu.hidden){ set(false); btn.focus(); } });
+    menu.addEventListener('keydown',e=>{
+      const items=[...menu.querySelectorAll('a')], i=items.indexOf(document.activeElement);
+      if(e.key==='ArrowDown'){ e.preventDefault(); items[(i+1)%items.length].focus(); }
+      if(e.key==='ArrowUp'){ e.preventDefault(); items[(i-1+items.length)%items.length].focus(); }
+    });
+  }
+  const form=document.getElementById('contact');
+  if(form) form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const bad=[...form.querySelectorAll('[required]')].find(i=>!i.value.trim() || (i.type==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)));
+    if(bad){ bad.focus(); bad.style.borderColor='#C2410C'; return; }
+    const box=document.createElement('div'); box.className='thanks';
+    const h=document.createElement('h3'); h.textContent='Thanks, '+form.elements.name.value.trim().split(' ')[0]+'.';
+    const p=document.createElement('p'); p.textContent='Got it. We’ll get back to you about packaging for '+form.elements.kitchen.value.trim()+'. (Preview only: nothing was sent.)';
+    box.append(h,p); document.getElementById('contactWrap').replaceChildren(box);
+  });
+})();
+
+</script>
+<script>
+(() => {
+/* Crumb Seal preview.
+   Welcome page + home story are a locked sequence: one scroll gesture moves one step, never more
+   (two half steps can go together in one full scroll). Steps glide in at a stop-motion frame rate.
+   After the home is complete, the next scroll releases the page and the lower sections scroll normally. */
+const FPS = 12;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const stage=$('#stage'), logoWrap=$('#logoWrap'), scene=$('#scene'), route=$('#route');
+const bag=$('#bag'), disc=$('#bagDisc'), dots=$('#dots');
+
+/* ---- the sequence ----
+   0 welcome · 1 logo crunched+sealed (½) · 2 home + "First bite rights" + pin (½: welcome→home is one full scroll)
+   3 the takeout line: tracking, then the rest (1) · 4 Rip 2 Eat, bag home, door open, buttons (1) */
+const POS = [0, .5, 1, 2, 3];
+const BAG = [0, 0, 0, .5, 1];
+const LAST = 4, HOME_FIRST = 2;
+const UNIT = 160;           // px of wheel travel for one full scroll
+let cur = 0, floor = 0;     // floor: once home is reached, the welcome page is gone
+
+/* ---- stepped tweens ---- */
+const now=()=>performance.now();
+const tw={};
+function setT(n,to,dur=500,delay=0){ if(tw[n] && tw[n].to===to) return; const c=val(n); tw[n]={from:c,to,t0:now()+(REDUCED?0:delay),dur:REDUCED?1:dur}; }
+function val(n){ const t=tw[n]; if(!t) return 0; const k=Math.max(0,Math.min(1,(now()-t.t0)/t.dur)); return t.from+(t.to-t.from)*k; }
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+function pop(k){ if(k<=0) return 0; if(k>=1) return 1; return [0,.35,1.25,.88,1.06,1][Math.min(5,Math.floor(k*6))]; }
+function ease(k){ return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; }
+const hump=k=>Math.sin(Math.PI*clamp(k));
+['crunch','seal','fly','shapes','bagIn','w1','w2','w3','rip','done'].forEach(n=>tw[n]={from:0,to:0,t0:0,dur:1});
+
+function apply(prev){
+  const fromWelcome = prev<=1 && cur>=2;
+  setT('crunch', cur>=1?1:0, 420);
+  setT('seal',   cur>=1?1:0, 500, cur>=1?380:0);
+  setT('fly',    cur>=2?1:0, 750, fromWelcome && prev===0 ? 900 : 0);
+  setT('shapes', cur>=2?1:0, 650, fromWelcome && prev===0 ? 900 : 0);
+  setT('bagIn',  cur>=2?1:0, 500, fromWelcome ? (prev===0?1250:350) : 0);
+  // home arrives with "First bite rights." and the pin
+  setT('w1',   cur>=2?1:0, 650, cur>=2 && fromWelcome ? (prev===0?1650:750) : 0);
+  // scroll 1: the whole takeout line
+  setT('w2',   cur>=3?1:0, 1100);
+  setT('w3',   cur>=3?1:0, 800,  cur>=3?950:0);
+  // scroll 2: Rip 2 Eat, then the home is done (bag home, door, buttons)
+  setT('rip',  cur>=4?1:0, 1300);
+  setT('done', cur>=4?1:0, 900, cur>=4?900:0);
+  if(cur>=1 && prev===0) setTimeout(burstFromBite, REDUCED?0:120);
+  dots.style.opacity = cur>=2 ? 1 : 0;
+  dots.style.pointerEvents = cur>=2 ? 'auto' : 'none';
+  dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current', i+HOME_FIRST===cur?'step':'false'));
+}
+function goTo(i){
+  i=Math.max(floor, Math.min(LAST, i));
+  if(i===cur) return;
+  const prev=cur; cur=i; if(cur>=HOME_FIRST) floor=HOME_FIRST;
+  apply(prev);
+}
+
+/* ---- input: one gesture = at most one full scroll of travel ---- */
+let g=null;
+const atTop=()=>scrollY<=2;
+function release(){ scrollTo({top:innerHeight, behavior:REDUCED?'auto':'smooth'}); }
+function feed(dy){
+  const t=now();
+  if(!g || t-g.t>220){ g={start:cur, acc:0, t, released:false}; }
+  g.t=t; g.acc+=dy;
+  const p0=POS[g.start];
+  const want=clamp(p0+g.acc/UNIT, p0-1, p0+1);
+  if(g.acc>0){
+    if(g.start===LAST){ if(!g.released && g.acc>UNIT*.35){ g.released=true; release(); } return; }
+    let i=g.start; while(i<LAST && POS[i+1]<=want+.12 && POS[i+1]-p0<=1.001) i++;
+    if(i>cur) goTo(i);
+  } else {
+    let i=g.start; while(i>floor && POS[i-1]>=want-.12 && p0-POS[i-1]<=1.001) i--;
+    if(i<cur) goTo(i);
+  }
+}
+addEventListener('wheel', e=>{
+  if(!atTop()) return;                         // lower sections: normal scrolling
+  const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?innerHeight:1);
+  e.preventDefault();
+  if(dy<0 && cur<=floor) return;
+  feed(dy);
+}, {passive:false});
+let ty=null;
+addEventListener('touchstart', e=>{ ty=e.touches[0].clientY; }, {passive:true});
+addEventListener('touchmove', e=>{
+  if(ty===null || !atTop()) return;
+  const y=e.touches[0].clientY, dy=(ty-y)*2.2; ty=y;
+  if(dy<0 && cur<=floor && !(scrollY>0)) { e.preventDefault(); return; }
+  e.preventDefault(); feed(dy);
+}, {passive:false});
+addEventListener('touchend', ()=>{ ty=null; g=null; });
+addEventListener('keydown', e=>{
+  if(!atTop() || e.target.closest('input,textarea,button,a')) return;
+  const fwd=['ArrowDown','PageDown',' '].includes(e.key), back=['ArrowUp','PageUp'].includes(e.key);
+  if(!fwd && !back) return;
+  e.preventDefault();
+  if(fwd){ if(cur===LAST) release(); else goTo(cur+1); } else goTo(cur-1);
+});
+
+/* ---- dots (home steps only) & logo ---- */
+for(let i=HOME_FIRST;i<=LAST;i++){ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Step '+(i-1)); b.onclick=()=>{ if(!atTop()) scrollTo({top:0,behavior:'smooth'}); goTo(i); }; dots.appendChild(b); }
+$('#logoLink').addEventListener('click', e=>{
+  e.preventDefault();
+  if(!atTop()) scrollTo({top:0, behavior:REDUCED?'auto':'smooth'});
+  const wasWelcome=cur<HOME_FIRST;
+  if(wasWelcome) goTo(HOME_FIRST);
+  setTimeout(()=>goTo(LAST), wasWelcome?1600:0);
+});
+
+/* ---- layout ---- */
+const LOGO_RATIO=144/880; let big={}, small={};
+function layout(){
+  const W=innerWidth, H=innerHeight; if(!W||!H) return;
+  scene.setAttribute('preserveAspectRatio', W/H<1.1?'xMidYMax meet':'xMidYMax slice');
+  const bw=Math.min(W*(W<820?.7:.78),1040);
+  big={x:(W-bw)/2, y:H*.44-bw*LOGO_RATIO/2, w:bw};
+  const sw=W<820?150:210; small={x:W*.05, y:44-sw*LOGO_RATIO/2+4, w:sw};
+  logoWrap.style.width=big.w+'px';
+}
+function onScroll(){ stage.style.transform='translateY('+(-Math.min(scrollY, innerHeight*1.2))+'px)'; }
+addEventListener('resize', ()=>{ layout(); onScroll(); });
+addEventListener('scroll', onScroll, {passive:true});
+
+/* ---- crumbs ---- */
+let mx=.5,my=.5; const fine=matchMedia('(pointer:fine)').matches;
+const crumbLayer=$('#crumbs'); let crumbs=[], lastDrop=0;
+const colors=['#FFD12E','#FFFDF6','#3ED6A0'];
+function crumb(x,y,vx,vy,life){
+  if(crumbs.length>70) crumbs.shift().el.remove();
+  const el=document.createElement('div'); el.className='crumb';
+  const s=5+Math.random()*7; el.style.width=el.style.height=s+'px';
+  el.style.background=colors[(Math.random()*3)|0]; el.style.transform=`translate(${x}px,${y}px)`;
+  crumbLayer.appendChild(el);
+  crumbs.push({el,x,y,vx,vy,r:Math.random()*90,life});
+}
+addEventListener('pointermove', e=>{
+  mx=e.clientX/innerWidth; my=e.clientY/innerHeight;
+  // a few crumbs off the cursor, on the welcome page only
+  if(!fine || REDUCED || !atTop() || cur>1) return;
+  const t=now(); if(t-lastDrop<260) return; lastDrop=t;
+  crumb(e.clientX,e.clientY,(Math.random()-.5)*5,-2-Math.random()*2,12+((Math.random()*6)|0));
+}, {passive:true});
+function burst(x,y,n){ for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=4+Math.random()*8; crumb(x,y,Math.cos(a)*v,Math.sin(a)*v-5,14+((Math.random()*9)|0)); } }
+function burstFromBite(){ const r=logoWrap.getBoundingClientRect(), s=r.width/880; for(let i=0;i<14;i++) crumb(r.left+70*s,r.top+40*s,Math.random()*12-2,-6-Math.random()*8,18+((Math.random()*10)|0)); }
+logoWrap.addEventListener('pointerenter', ()=>{ if(cur===1 && atTop()){ tw.crunch={from:.3,to:1,t0:now(),dur:300}; burstFromBite(); } });
+
+/* ---- the rip: like the sticker's rip line. Perforation appears, tears open with toothed edges and
+   round open ends, narrows to a thin visible gap, then fades ---- */
+const crackLayer=$('#cracks'), NS='http://www.w3.org/2000/svg';
+let rips=[];
+const RIP_GAP =[0,0,4,8,11,11,11,9,7,5,4,4,4];
+const RIP_DOTS=[1,1,.6,.2,0,0,0,0,0,0,0,0,0];
+const RIP_OP  =[1,1,1,1,1,1,1,1,1,1,.7,.4,.15];
+function ripAt(x,y,n){
+  const L=95+Math.random()*35, ang=(Math.random()-.5)*70;
+  const grp=document.createElementNS(NS,'g'); grp.setAttribute('transform',`translate(${x} ${y}) rotate(${ang.toFixed(1)})`);
+  const slit=document.createElementNS(NS,'path');
+  slit.setAttribute('fill','rgba(14,30,92,.62)'); slit.setAttribute('stroke','#FFFDF6'); slit.setAttribute('stroke-width','1.6'); slit.setAttribute('stroke-linejoin','round');
+  const perf=document.createElementNS(NS,'path'); perf.setAttribute('d',`M${-L/2},0 H${L/2}`);
+  perf.setAttribute('stroke','#FFFDF6'); perf.setAttribute('stroke-width','2.4'); perf.setAttribute('stroke-linecap','round'); perf.setAttribute('stroke-dasharray','0.1 6'); perf.setAttribute('fill','none');
+  grp.append(slit,perf); crackLayer.appendChild(grp);
+  rips.push({g:grp,slit,perf,L,f:0,x,y,ang,n});
+}
+function drawRip(r){
+  const gap=RIP_GAP[r.f], half=r.L/2, xs=[]; for(let x=-half;x<=half+.01;x+=2.5) xs.push(x);
+  const tooth=x=>{ const m=((x+half)%10+10)%10; return (m>2.5&&m<7.5)?2.4:0; };   // flat-topped teeth, like the sticker edge
+  const w=x=>gap/2*(.62+.38*(1-Math.pow(x/half,2)));    // slightly narrower toward the ends, never closed
+  const o=Math.min(1,gap/3);
+  const up=xs.map(x=>[x,-w(x)-tooth(x)*o]);
+  const dn=xs.map(x=>[x, w(x)-tooth(x)*o+2.4*o]);
+  const f=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+  if(gap>0){
+    const rEnd=Math.max(1,(dn[dn.length-1][1]-up[up.length-1][1])/2), rStart=Math.max(1,(dn[0][1]-up[0][1])/2);
+    let d='M'+f(up[0])+up.slice(1).map(p=>' L'+f(p)).join('');
+    d+=` A${rEnd.toFixed(1)},${rEnd.toFixed(1)} 0 0 1 ${f(dn[dn.length-1])}`;           // round open end
+    d+=dn.slice(0,-1).reverse().map(p=>' L'+f(p)).join('');
+    d+=` A${rStart.toFixed(1)},${rStart.toFixed(1)} 0 0 1 ${f(up[0])} Z`;
+    r.slit.setAttribute('d',d);
+  } else r.slit.setAttribute('d','M0,0');
+  r.perf.setAttribute('opacity',RIP_DOTS[r.f]);
+  r.g.setAttribute('opacity',RIP_OP[r.f]);
+}
+addEventListener('pointerdown', e=>{
+  if(e.button!==0 || REDUCED || !atTop()) return;          // nothing below the home screen
+  if(e.target.closest('a,button,input,textarea,label,#bag,nav')) return;
+  ripAt(e.clientX,e.clientY, cur<=1 ? 26 : 14);               // welcome: more crumbs jump out
+});
+
+/* ---- drag the bag ---- */
+let drag=null, dragOff={x:0,y:0};
+bag.addEventListener('pointerdown', e=>{ drag={x:e.clientX,y:e.clientY}; bag.setPointerCapture(e.pointerId); bag.style.cursor='grabbing'; });
+bag.addEventListener('pointermove', e=>{ if(drag){ dragOff.x=(e.clientX-drag.x)*.5; dragOff.y=(e.clientY-drag.y)*.5; }});
+const endDrag=()=>{ drag=null; bag.style.cursor='grab'; };
+bag.addEventListener('pointerup', endDrag); bag.addEventListener('pointercancel', endDrag);
+
+/* ---- the sticker on the kraft card: partly ripped → all the way ---- */
+const stBtn=$('#stickerBtn'); let ripped=false, ripAnim=0;
+stBtn.addEventListener('click', ()=>{
+  ripped=!ripped; ripAnim=now();
+  stBtn.setAttribute('aria-pressed',ripped);
+  stBtn.setAttribute('aria-label', ripped?'Put the sticker back':'Rip the seal the rest of the way');
+  setTimeout(()=>{ $('#stPartial').hidden=ripped; $('#stRipped').hidden=!ripped; }, REDUCED?0:250);
+  $('#ripLabel').textContent = ripped ? 'Ripped. You’re the first one in.' : 'Tab’s off. Click to rip it the rest of the way.';
+});
+
+/* ---- parts ---- */
+const bite1=$('#bite1'), bite2=$('#bite2'), cr=[...document.querySelectorAll('#logoWrap .lc')], tape=$('#tape'), Cr=$('#Cgrp');
+const navLinks=[...document.querySelectorAll('nav .ni')];
+const words1=[...document.querySelectorAll('#h1 .word')], words3=[...document.querySelectorAll('#sub .word')];
+const subA=$('#subA'), ripline=$('#ripline'), ctas=$('#ctas'), kick=$('#kick');
+const door=$('#door'), pin=$('#pin');
+const shapeEls=[['#hillYellow',0,16],['#hillBlue',.12,16],['#mintBit',.3,40],['#routeG',.35,16],['#house',.25,16]].map(([id,d,p])=>[$(id),d,p]);
+let endFrac=0, jShown=0;
+function findFrac(x){ const L=route.getTotalLength(); let lo=0,hi=1; for(let i=0;i<30;i++){ const m=(lo+hi)/2; if(route.getPointAtLength(L*m).x<x) lo=m; else hi=m; } return lo; }
+const rnd=a=>(Math.random()*2-1)*a;
+
+/* ---- one stop-motion frame ---- */
+function render(){
+  const W=innerWidth, H=innerHeight; if(!W||!H) return;
+
+  const c=val('crunch'), cp=pop(c);
+  bite1.setAttribute('r',(16*cp).toFixed(2)); bite2.setAttribute('r',(12*clamp((cp-.15)/.85,0,2)).toFixed(2));
+  cr.forEach((el,i)=>{ const k=clamp(c*1.4-i*.15); el.style.opacity=k>0?1:0; el.style.transform=`translate(${(1-k)*-10}px,${(1-pop(k))*24}px)`; });
+  Cr.setAttribute('transform', (c>0&&c<1&&!REDUCED) ? `translate(${rnd(8)},${rnd(4)})` : '');
+  const s=val('seal'), sp=pop(s);
+  tape.setAttribute('transform',`translate(690 50) rotate(${(1-sp)*-14}) scale(${sp}) translate(-690 -50)`);
+  tape.style.opacity=s>0?1:0;
+
+  const f=val('fly'), fk=ease(f);
+  const fw=big.w+(small.w-big.w)*fk, fx=big.x+(small.x-big.x)*fk, fy=big.y+(small.y-big.y)*fk-Math.sin(fk*Math.PI)*H*.12;
+  logoWrap.style.transform=`translate(${fx}px,${fy}px) scale(${fw/big.w}) rotate(${Math.sin(fk*Math.PI)*-8}deg)`;
+  navLinks.forEach((a,i)=>{ const k=pop(clamp(f*1.6-.5-i*.15)); a.style.opacity=k?1:0; a.style.transform=`translateY(${(1-k)*-30}px)`; a.style.pointerEvents=k?'auto':'none'; });
+
+  const sh=val('shapes');
+  shapeEls.forEach(([el,d,par])=>{ const k=pop(clamp((sh-d)/(1-d))); el.setAttribute('transform',`translate(${(mx-.5)*-par} ${(1-k)*1000+(my-.5)*-10})`); });
+
+  // the bag glides to its spot for this step
+  const tgt=BAG[cur]; jShown+=(tgt-jShown)*.32; if(Math.abs(tgt-jShown)<.002) jShown=tgt;
+  const moving=Math.abs(tgt-jShown)>.004;
+  const bi=val('bagIn'), bk=pop(bi);
+  const L=route.getTotalLength(); if(!L) return; if(!endFrac) endFrac=findFrac(970);
+  const pt=route.getPointAtLength(L*(.02+jShown*(endFrac-.02)));
+  const ctm=route.getScreenCTM(); if(!ctm||!ctm.a) return;
+  const sx=ctm.a, bh=Math.max(W<820?105:150,270*sx), bw=bh*900/970;
+  const hop=moving?Math.abs(Math.sin(jShown*Math.PI*14))*20*sx:0;
+  const off=Math.min(scrollY, H*1.2);
+  const px=ctm.a*pt.x+ctm.e, py=ctm.d*pt.y+ctm.f+off;
+  if(!drag){ dragOff.x*=.45; dragOff.y*=.45; }
+  bag.style.width=bw+'px';
+  bag.style.transform=`translate(${px-bw/2+dragOff.x}px,${py-bh-hop-6*sx+dragOff.y+(1-bk)*60}px) rotate(${(mx-.5)*6+(moving?Math.sin(jShown*40)*4:0)}deg) scale(${bk})`;
+  bag.style.opacity=bi>0?1:0;
+  const dw=bw*.95; disc.style.width=dw+'px'; disc.style.height=dw*.24+'px';
+  disc.style.transform=`translate(${px-dw/2}px,${py-dw*.12-4*sx}px) scale(${bk})`; disc.style.opacity=bi>0?1:0;
+
+  kick.style.opacity=bk>.5?1:0;
+  // First bite rights, and the pin drops onto the house with it
+  const w1=val('w1');
+  words1.forEach((el,i)=>{ const k=pop(clamp(w1*1.6-i*.25)); el.style.opacity=k?1:0; el.style.transform=`translateY(${(1-k)*40}px) rotate(${(1-k)*-8}deg)`; });
+  const pk=pop(clamp(w1*1.3-.15));
+  pin.setAttribute('opacity',pk>0?1:0); pin.setAttribute('transform',`translate(0 ${(1-pk)*-160})`);
+
+  // "Takeout packaging": tracking stretches out and back
+  const w2=val('w2');
+  subA.style.opacity=clamp(w2/.15);
+  subA.style.letterSpacing=(.32*hump((w2-.12)/.82)).toFixed(3)+'em';
+  // the rest of the line comes up
+  const w3=val('w3');
+  words3.forEach((el,i)=>{ const k=ease(clamp((w3-i*.1)/.4)); el.style.opacity=k; el.style.transform=`translateY(${(1-k)*14}px)`; });
+
+  // Rip 2 Eat: pops in, then the tracking stretches and returns
+  const r=val('rip'), rk=pop(clamp(r/.3));
+  ripline.style.opacity=rk>0?1:0;
+  ripline.style.transform=`scale(${rk}) rotate(${(1-rk)*-10}deg)`;
+  ripline.style.letterSpacing=(.22*hump((r-.32)/.6)).toFixed(3)+'em';
+
+  // home complete: door opens, buttons fade up
+  const d=val('done'), dk=pop(clamp(d/.5));
+  door.setAttribute('transform',`translate(1210 0) scale(${1-dk*.78} 1) translate(-1210 0)`);
+  const bkk=ease(clamp((d-.35)/.6));
+  ctas.style.opacity=bkk; ctas.style.transform=`translateY(${(1-bkk)*10}px) scale(${.96+.04*bkk})`; ctas.style.pointerEvents=bkk>.5?'auto':'none';
+
+  stBtn.style.transform=(ripAnim&&now()-ripAnim<400)?`rotate(${rnd(6)}deg) translate(${rnd(4)}px,${rnd(4)}px)`:'';
+
+  crumbs=crumbs.filter(c=>{ c.vy+=2.2; c.x+=c.vx; c.y+=c.vy; c.r+=37; c.life--; c.el.style.transform=`translate(${c.x}px,${c.y}px) rotate(${c.r}deg)`; c.el.style.opacity=c.life<4?.4:1; if(c.life<=0){c.el.remove();return false} return true; });
+
+  rips=rips.filter(k=>{
+    if(k.f>=RIP_GAP.length){ k.g.remove(); return false; }
+    drawRip(k);
+    if(k.f===2){ const a=k.ang*Math.PI/180; for(let i=0;i<k.n;i++){ const t=(Math.random()-.5)*k.L*.6; crumb(k.x+Math.cos(a)*t,k.y+Math.sin(a)*t,(Math.random()-.5)*7,-5-Math.random()*7,14+((Math.random()*8)|0)); } }
+    k.f++; return true;
+  });
+}
+function loop(){ try{ render(); }catch(err){ console.error(err); } setTimeout(loop,1000/FPS); }
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+function start(){ layout(); onScroll(); }
+scrollTo(0,0); document.fonts.ready.then(start); addEventListener('load',start);
+start(); apply(0); loop();
+
+/* Coming from another page (or a #section link): no welcome page, straight to the finished home */
+function skipWelcome(){
+  Object.keys(tw).forEach(n=>{ tw[n]={from:0,to:0,t0:0,dur:1}; });
+  const was=REDUCED; cur=LAST; floor=HOME_FIRST;
+  ['crunch','seal','fly','shapes','bagIn','w1','w2','w3','rip','done'].forEach(n=>{ tw[n]={from:1,to:1,t0:0,dur:1}; });
+  jShown=BAG[LAST]; apply(LAST);
+}
+const hash=location.hash.slice(1);
+if(hash){
+  skipWelcome();
+  const target=hash!=='home' && document.getElementById(hash);
+  if(target) setTimeout(()=>target.scrollIntoView(), 60);
+}
+// "Typical Bag" in the Packaging menu, while already on this page: back to the finished home
+document.querySelectorAll('a[href="index.html#home"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const m=document.getElementById('ddMenu'); if(m){ m.hidden=true; document.querySelector('.dd-btn').setAttribute('aria-expanded','false'); }
+  if(!atTop()) scrollTo({top:0,behavior:REDUCED?'auto':'smooth'});
+  if(cur<HOME_FIRST){ goTo(HOME_FIRST); setTimeout(()=>goTo(LAST),1600); } else goTo(LAST);
+}));
+// links to sections of this page from the footer: native scroll
+document.querySelectorAll('a[href^="index.html#"]:not([href="index.html#home"]), .finale a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const el=document.getElementById(a.getAttribute('href').split('#')[1]); if(!el) return;
+  e.preventDefault(); if(cur<LAST){ skipWelcome(); } el.scrollIntoView({behavior:REDUCED?'auto':'smooth'});
+}));
+})();
+
+</script>
+</body>
+</html>
