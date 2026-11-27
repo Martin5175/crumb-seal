@@ -44,10 +44,10 @@ no build step. Built as a design preview; this repo is where it gets reviewed, f
 
 ## Before publishing: to do
 
-1. **Contact form** (`#contact`, on every page) posts to Formspree with `fetch` and shows the thank-you only
-   when Formspree accepts it (otherwise an error under the button). **Still needed:** replace
-   `YOUR_FORM_ID` in the form's `action` in `index.html`, `fries.html` and `boxes.html` with the real
-   Formspree form ID. `_gotcha` is Formspree's spam honeypot and `_subject` sets the email subject.
+1. ~~Contact form~~ done: `#contact` (on every page) posts to Formspree form `xgakqqjw`
+   (`https://formspree.io/f/xgakqqjw`) with `fetch`, and shows the thank-you only when Formspree accepts it
+   (otherwise an error under the button). Where the emails go is set in the Formspree dashboard, not here.
+   `_gotcha` is Formspree's spam honeypot and `_subject` sets the email subject.
 2. ~~Horizon Alumni seal preview script~~ done: `seal-embed.js` removed; the footer block loads the seal
    from horizonnavy.com by itself. Keep the Horizon Alumni block exactly as it is.
 3. Favicon (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`), share image (`og-image.png`,
