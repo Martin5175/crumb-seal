@@ -19,6 +19,10 @@ window.CS = (() => {
   function val(n){ const t=tw[n]; if(!t) return 0; const k=clamp((now()-t.t0)/t.dur); return t.from+(t.to-t.from)*k; }
 
   const atTop = () => scrollY <= 2;
+  /* phones and portrait tablets: copy on top, the scene fills the rest of the screen */
+  const STACK = matchMedia('(max-aspect-ratio: 9/10), (max-width: 600px)');
+  /* never rip or drop crumbs on these */
+  const NO_RIP = 'a,button,input,textarea,label,nav,[role=button],.no-rip';
 
   /* steps: pos = scroll distance of each step in "full scrolls" (½ allowed) */
   function steps({pos, onStep, start=0}){
@@ -45,10 +49,11 @@ window.CS = (() => {
       e.preventDefault();
       feed(e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?innerHeight:1));
     }, {passive:false});
-    let ty=null;
-    addEventListener('touchstart', e=>{ ty=e.touches[0].clientY; }, {passive:true});
-    addEventListener('touchmove', e=>{ if(ty===null||!atTop()) return; const y=e.touches[0].clientY; e.preventDefault(); feed((ty-y)*2.2); ty=y; }, {passive:false});
-    addEventListener('touchend', ()=>{ ty=null; g=null; });
+    /* touch: one swipe = one full step (no half steps on a phone). Up = next, down = back.
+       After the last step, the next swipe up releases the page. */
+    const fwd=()=>{ if(cur===LAST) return release(); let i=cur+1; while(i<LAST && pos[i]%1) i++; goTo(i); };
+    const back=()=>{ let i=cur-1; while(i>0 && pos[i]%1) i--; goTo(i); };
+    onSwipe(dir=>dir>0?fwd():back());
     addEventListener('keydown', e=>{
       if(!atTop() || e.target.closest('input,textarea,button,a,[role=button]')) return;
       const fwd=['ArrowDown','PageDown',' '].includes(e.key), back=['ArrowUp','PageUp'].includes(e.key);
@@ -99,10 +104,40 @@ window.CS = (() => {
     r.perf.setAttribute('opacity',DOTS[r.f]); r.g.setAttribute('opacity',OP[r.f]);
   }
   addEventListener('pointerdown', e=>{
-    if(e.button!==0 || REDUCED || !atTop()) return;
-    if(e.target.closest('a,button,input,textarea,label,nav,[role=button],.no-rip')) return;
+    if(e.pointerType!=='mouse' || e.button!==0 || REDUCED || !atTop()) return;   // touch rips on tap, below
+    if(e.target.closest(NO_RIP)) return;
     ripAt(e.clientX,e.clientY);
   });
+
+  /* touch on the story screen: a swipe moves the story, a tap (not on a link or button) rips */
+  const swipeFns=[], tapFns=[], moveFns=[];
+  function onSwipe(fn){ swipeFns.push(fn); }
+  function onTap(fn){ tapFns.push(fn); }
+  function onTouchMove(fn){ moveFns.push(fn); }
+  let tg=null;
+  addEventListener('touchstart', e=>{
+    if(e.touches.length!==1){ tg=null; return; }
+    const t=e.touches[0];
+    tg={x0:t.clientX,y0:t.clientY,t0:now(),top:atTop(),used:false,moved:false,target:e.target};
+  }, {passive:true});
+  addEventListener('touchmove', e=>{
+    if(!tg) return;
+    const t=e.touches[0], dx=t.clientX-tg.x0, dy=tg.y0-t.clientY;
+    if(Math.hypot(dx,dy)>10) tg.moved=true;
+    if(!tg.top || !atTop()) return;          // started below the story: normal scrolling
+    e.preventDefault();
+    moveFns.forEach(fn=>fn(t.clientX,t.clientY));
+    if(tg.used || Math.abs(dy)<28 || Math.abs(dy)<Math.abs(dx)) return;
+    tg.used=true; swipeFns.forEach(fn=>fn(dy>0?1:-1));
+  }, {passive:false});
+  addEventListener('touchend', ()=>{
+    const g=tg; tg=null;
+    if(!g || g.moved || !g.top || !atTop() || now()-g.t0>600) return;
+    if(g.target.closest && g.target.closest(NO_RIP)) return;
+    tapFns.forEach(fn=>fn(g.x0,g.y0));
+    if(!REDUCED) ripAt(g.x0,g.y0);
+  });
+  addEventListener('touchcancel', ()=>{ tg=null; });
 
   /* the story screen scrolls away with the page */
   const stage=document.getElementById('stage');
@@ -115,7 +150,7 @@ window.CS = (() => {
   addEventListener('pointermove', e=>{ mouse.x=e.clientX/innerWidth; mouse.y=e.clientY/innerHeight; }, {passive:true});
 
   /* nav items drop in once */
-  function navIn(k){ document.querySelectorAll('nav .ni').forEach((a,i)=>{ const v=pop(clamp(k*1.6-.3-i*.15)); a.style.opacity=v?1:0; a.style.transform=`translateY(${(1-v)*-30}px)`; a.style.pointerEvents=v?'auto':'none'; }); }
+  function navIn(k){ document.querySelectorAll('nav .ni').forEach((a,i)=>{ const v=pop(clamp(k*1.6-.3-i*.15)); a.style.opacity=v?1:0; a.style.transform=v>=1?'none':`translateY(${(1-v)*-30}px)`; a.style.pointerEvents=v?'auto':'none'; }); }
 
   function loop(render){
     const tick=()=>{
@@ -134,5 +169,5 @@ window.CS = (() => {
     scrollTo(0,0); onScroll(); tick();
   }
 
-  return { setT, jump, val, pop, ease, hump, clamp, rnd, steps, loop, burst, crumb, navIn, mouse, atTop, REDUCED, now };
+  return { STACK, onTap, onTouchMove, setT, jump, val, pop, ease, hump, clamp, rnd, steps, loop, burst, crumb, navIn, mouse, atTop, REDUCED, now };
 })();

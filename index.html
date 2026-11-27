@@ -18,6 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A takeout bag closed with a Crumb Seal sticker: First bite rights.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/russo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="bag-sealed.webp" as="image" fetchpriority="high">
 <style>
 @font-face{font-family:'Russo One';src:url(fonts/russo.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Inter;font-weight:200;src:url(fonts/inter-200.woff2) format('woff2');font-display:swap}
@@ -139,7 +141,7 @@ form.box button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 
 @media (max-width:820px){
   #copy{left:6vw;right:6vw;top:13vh;max-width:none}
-  nav a:not(.btn){display:none}
+  nav > a:not(.btn){display:none}
   #closeup .grid,.steps,#kitchens .grid,form.box{grid-template-columns:1fr}
   #dots{right:10px}
 }
@@ -182,6 +184,60 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
 .step .art{position:relative;height:190px;border-radius:18px;overflow:hidden;margin:-14px -14px 6px}
 .step .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .step .art .art-bag{position:absolute;left:50%;bottom:12px;height:150px;width:auto;transform:translateX(-50%);filter:drop-shadow(0 10px 6px rgba(14,30,92,.3))}
+
+/* ---------- phones and portrait tablets ---------- */
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-aspect-ratio: 9/10), (max-width: 600px){
+  nav{height:72px;padding:0 16px;gap:12px}
+  nav a.btn{font-size:14px;padding:11px 14px;border-radius:11px;white-space:nowrap}
+  .dd-btn{font-size:15px;padding:10px 2px;gap:5px;white-space:nowrap}
+  .dd-menu{position:fixed;left:16px;right:16px;top:70px;min-width:0}
+  #copy{left:20px;right:20px;top:84px;max-width:none;width:auto;gap:12px}
+  #copy .kicker{font-size:13px}
+  #copy p{font-size:17px;max-width:none}
+  #copy .rip{font-size:28px}
+  .cta{font-size:16px;padding:13px 18px;border-radius:12px}
+  #copy .ctas{gap:10px}
+  #dots{right:8px}
+  section.panel{padding:76px 20px}
+  #pack .wrap{padding:0 20px}
+  .steps{margin-top:36px}
+  .marquee{margin-top:36px}
+  .step{padding:26px;min-height:0}
+  #closeup .grid,#kitchens .grid{gap:36px}
+  form.box{padding:22px;gap:14px}
+  form.box button{justify-self:stretch}
+  .site-foot{padding:52px 20px 40px}
+}
+.dd-ico{display:none}
+@media (max-aspect-ratio: 9/10), (max-width: 600px){ #dots{display:none} }
+/* small phones: Packaging becomes a square menu button */
+@media (max-width: 374px){
+  nav{gap:10px}
+  .dd-btn{font-size:0;gap:0;width:44px;height:44px;padding:0;justify-content:center;border-radius:12px;box-shadow:inset 0 0 0 2px rgba(255,253,246,.6)}
+  .dd-btn > svg:not(.dd-ico){display:none}
+  .dd-btn .dd-ico{display:block;width:18px;height:18px;fill:currentColor}
+  .dd-btn[aria-expanded="true"]{background:var(--cream);color:var(--blue)}
+  .dd-btn:hover{text-decoration:none}
+  .dd-btn[aria-expanded="true"] .dd-ico{transform:none}
+}
+/* portrait tablets: same stacked layout, desktop-size type */
+@media (min-width: 601px) and (max-aspect-ratio: 9/10){
+  nav{height:88px;padding:0 5vw;gap:28px}
+  nav a.btn{font-size:16px;padding:13px 22px}
+  .dd-btn{font-size:16px}
+  .dd-menu{position:absolute;left:auto;right:-20px;top:calc(100% + 10px);min-width:270px}
+  #copy{left:6vw;right:6vw;top:13vh;gap:18px}
+  #copy .kicker,#count{font-size:15px}
+  #copy p,.ttl p{font-size:22px}
+  #copy .rip{font-size:38px}
+  .cta{font-size:18px;padding:16px 26px}
+  #navLogo{left:5vw;top:30px;width:190px}
+}
+
+@media (max-aspect-ratio: 9/10), (max-width: 600px){
+  #copy h1{font-size:clamp(38px,11.6vw,60px)}
+}
 </style>
 </head>
 <body>
@@ -218,8 +274,8 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
   <nav aria-label="Main">
     <a class="ni" href="#ride">The ride</a>
     <div class="ni dd">
-      <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddMenu">Packaging <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <ul class="dd-menu" id="ddMenu" role="menu" hidden><li><a role="menuitem" href="index.html#home" aria-current="page" data-page="bag"><img src="p2/bag.webp" alt="" width="44" height="44"><span>Typical Bag</span></a></li><li><a role="menuitem" href="fries.html" data-page="fries"><img src="p2/fries.webp" alt="" width="44" height="44"><span>Fry Box</span></a></li><li><a role="menuitem" href="boxes.html" data-page="boxes"><img src="p2/box.webp" alt="" width="44" height="44"><span>Boxes & Bowls</span></a></li></ul>
+      <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddMenu"><svg class="dd-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="11" y="2" width="7" height="7" rx="2"/><rect x="2" y="11" width="7" height="7" rx="2"/><rect x="11" y="11" width="7" height="7" rx="2"/></svg>Packaging <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="dd-menu" id="ddMenu" role="menu" hidden><li><a role="menuitem" href="index.html#home" aria-current="page" data-page="bag"><img src="p2/thumb-bag.webp" alt="" width="44" height="44" decoding="async"><span>Typical Bag</span></a></li><li><a role="menuitem" href="fries.html" data-page="fries"><img src="p2/thumb-fries.webp" alt="" width="44" height="44" decoding="async"><span>Fry Box</span></a></li><li><a role="menuitem" href="boxes.html" data-page="boxes"><img src="p2/thumb-box.webp" alt="" width="44" height="44" decoding="async"><span>Boxes & Bowls</span></a></li></ul>
     </div>
     <a class="ni btn" href="#kitchens">For kitchens</a>
   </nav>
@@ -295,7 +351,7 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
   <path d="M40,104 q-6,-10 0,-20 q6,-10 0,-20 M60,104 q-6,-10 0,-20 q6,-10 0,-20" fill="none" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round" opacity=".9"/>
   <rect x="250" y="126" width="48" height="26" rx="5" fill="#2350F0"/><rect x="256" y="120" width="36" height="8" rx="4" fill="#FFFDF6"/>
   <rect x="0" y="150" width="320" height="40" fill="url(#kSteel)"/><rect x="0" y="150" width="320" height="3" fill="#fff"/>
-</svg><img class="art-bag" src="p2/bag.webp" alt=""></div>
+</svg><img class="art-bag" src="p2/bag.webp" alt="" loading="lazy" decoding="async"></div>
             <div class="n">01</div><h3>Seal it</h3>
             <p>The kitchen folds the bag, sticks the seal across the fold and stamps the circle.</p>
           </div>
@@ -508,6 +564,9 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
    After the home is complete, the next scroll releases the page and the lower sections scroll normally. */
 const FPS = 12;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* phones and portrait tablets: copy on top, the scene fills the rest of the screen */
+const STACK = matchMedia('(max-aspect-ratio: 9/10), (max-width: 600px)');
+const NO_RIP = 'a,button,input,textarea,label,nav,[role=button]';
 const $ = s => document.querySelector(s);
 const stage=$('#stage'), logoWrap=$('#logoWrap'), scene=$('#scene'), route=$('#route');
 const bag=$('#bag'), disc=$('#bagDisc'), dots=$('#dots');
@@ -585,15 +644,34 @@ addEventListener('wheel', e=>{
   if(dy<0 && cur<=floor) return;
   feed(dy);
 }, {passive:false});
-let ty=null;
-addEventListener('touchstart', e=>{ ty=e.touches[0].clientY; }, {passive:true});
+/* touch: one swipe = one full step. No half steps on a phone: the welcome swipe plays the logo crunch
+   and goes straight on to the home. After the last step, the next swipe up releases the page. */
+const fwdFull=()=>{ if(cur===LAST) return release(); let i=cur+1; while(i<LAST && POS[i]%1) i++; goTo(i); };
+const backFull=()=>{ let i=cur-1; while(i>floor && POS[i]%1) i--; goTo(i); };
+let tg=null, lastTouchCrumb=0;
+addEventListener('touchstart', e=>{
+  if(e.touches.length!==1){ tg=null; return; }
+  const t=e.touches[0];
+  tg={x0:t.clientX,y0:t.clientY,t0:now(),top:atTop(),used:false,moved:false,target:e.target};
+}, {passive:true});
 addEventListener('touchmove', e=>{
-  if(ty===null || !atTop()) return;
-  const y=e.touches[0].clientY, dy=(ty-y)*2.2; ty=y;
-  if(dy<0 && cur<=floor && !(scrollY>0)) { e.preventDefault(); return; }
-  e.preventDefault(); feed(dy);
+  if(!tg) return;
+  const t=e.touches[0], dx=t.clientX-tg.x0, dy=tg.y0-t.clientY;
+  if(Math.hypot(dx,dy)>10) tg.moved=true;
+  if(!tg.top || !atTop()) return;              // started below the story: normal scrolling
+  e.preventDefault();
+  // welcome page: a few crumbs follow the finger
+  if(cur<=1 && !REDUCED){ const n=now(); if(n-lastTouchCrumb>70){ lastTouchCrumb=n; crumb(t.clientX,t.clientY,(Math.random()-.5)*6,-3-Math.random()*3,12+((Math.random()*6)|0)); } }
+  if(tg.used || Math.abs(dy)<28 || Math.abs(dy)<Math.abs(dx)) return;
+  tg.used=true; if(dy>0) fwdFull(); else backFull();
 }, {passive:false});
-addEventListener('touchend', ()=>{ ty=null; g=null; });
+addEventListener('touchend', ()=>{
+  const tap=tg; tg=null;
+  if(!tap || tap.moved || !tap.top || !atTop() || REDUCED || now()-tap.t0>600) return;
+  if(tap.target.closest && tap.target.closest(NO_RIP)) return;
+  ripAt(tap.x0,tap.y0, cur<=1 ? 26 : 14);      // a tap rips, like a click (welcome: more crumbs)
+});
+addEventListener('touchcancel', ()=>{ tg=null; });
 addEventListener('keydown', e=>{
   if(!atTop() || e.target.closest('input,textarea,button,a')) return;
   const fwd=['ArrowDown','PageDown',' '].includes(e.key), back=['ArrowUp','PageUp'].includes(e.key);
@@ -613,17 +691,32 @@ $('#logoLink').addEventListener('click', e=>{
 });
 
 /* ---- layout ---- */
-const LOGO_RATIO=144/880; let big={}, small={};
+const LOGO_RATIO=144/880; let big={}, small={}, startFrac=.02, stacked=false;
 function layout(){
   const W=innerWidth, H=innerHeight; if(!W||!H) return;
-  scene.setAttribute('preserveAspectRatio', W/H<1.1?'xMidYMax meet':'xMidYMax slice');
-  const bw=Math.min(W*(W<820?.7:.78),1040);
+  stacked=STACK.matches;
+  if(stacked){
+    // phone: the copy sits on top; the bag's road and the house fill the rest of the screen, centered
+    const c=$('#copy'), top=c.offsetTop+c.offsetHeight+14, avail=Math.max(160,H-top);
+    const X0=600, X1=1440, Y0=318, Y1=905;
+    const k=Math.min(W/(X1-X0), avail/(Y1-Y0)), vw=W/k, vh=H/k, vx=(X0+X1)/2-vw/2, vy=Y1-vh;
+    scene.setAttribute('viewBox',`${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+    scene.setAttribute('preserveAspectRatio','xMidYMid meet');
+    startFrac=findFrac(vx+165);
+  } else {
+    scene.setAttribute('viewBox','0 0 1600 900');
+    scene.setAttribute('preserveAspectRatio', W/H<1.1?'xMidYMax meet':'xMidYMax slice');
+    startFrac=.02;
+  }
+  const bw=Math.min(W*(stacked?.78:W<820?.7:.78),1040);
   big={x:(W-bw)/2, y:H*.44-bw*LOGO_RATIO/2, w:bw};
-  const sw=W<820?150:210; small={x:W*.05, y:44-sw*LOGO_RATIO/2+4, w:sw};
+  const sw=stacked?(W>600?190:Math.min(116,W*.29)):W<820?150:210;
+  small=stacked&&W<=600?{x:16, y:36-sw*LOGO_RATIO*.625, w:sw}:{x:W*.05, y:44-sw*LOGO_RATIO/2+4, w:sw};
   logoWrap.style.width=big.w+'px';
 }
 function onScroll(){ stage.style.transform='translateY('+(-Math.min(scrollY, innerHeight*1.2))+'px)'; }
 addEventListener('resize', ()=>{ layout(); onScroll(); });
+if('ResizeObserver' in window) new ResizeObserver(()=>layout()).observe($('#copy'));
 addEventListener('scroll', onScroll, {passive:true});
 
 /* ---- crumbs ---- */
@@ -686,26 +779,28 @@ function drawRip(r){
   r.g.setAttribute('opacity',RIP_OP[r.f]);
 }
 addEventListener('pointerdown', e=>{
-  if(e.button!==0 || REDUCED || !atTop()) return;          // nothing below the home screen
-  if(e.target.closest('a,button,input,textarea,label,#bag,nav')) return;
+  if(e.pointerType!=='mouse' || e.button!==0 || REDUCED || !atTop()) return;   // nothing below the home screen; touch rips on tap
+  if(e.target.closest(NO_RIP+',#bag')) return;
   ripAt(e.clientX,e.clientY, cur<=1 ? 26 : 14);               // welcome: more crumbs jump out
 });
 
 /* ---- drag the bag ---- */
 let drag=null, dragOff={x:0,y:0};
-bag.addEventListener('pointerdown', e=>{ drag={x:e.clientX,y:e.clientY}; bag.setPointerCapture(e.pointerId); bag.style.cursor='grabbing'; });
+bag.addEventListener('pointerdown', e=>{ if(e.pointerType!=='mouse') return; drag={x:e.clientX,y:e.clientY}; bag.setPointerCapture(e.pointerId); bag.style.cursor='grabbing'; });
 bag.addEventListener('pointermove', e=>{ if(drag){ dragOff.x=(e.clientX-drag.x)*.5; dragOff.y=(e.clientY-drag.y)*.5; }});
 const endDrag=()=>{ drag=null; bag.style.cursor='grab'; };
 bag.addEventListener('pointerup', endDrag); bag.addEventListener('pointercancel', endDrag);
 
 /* ---- the sticker on the kraft card: partly ripped → all the way ---- */
 const stBtn=$('#stickerBtn'); let ripped=false, ripAnim=0;
+const RIP_HINT='Tab’s off. '+(matchMedia('(pointer:coarse)').matches?'Tap':'Click')+' to rip it the rest of the way.';
+$('#ripLabel').textContent=RIP_HINT;
 stBtn.addEventListener('click', ()=>{
   ripped=!ripped; ripAnim=now();
   stBtn.setAttribute('aria-pressed',ripped);
   stBtn.setAttribute('aria-label', ripped?'Put the sticker back':'Rip the seal the rest of the way');
   setTimeout(()=>{ $('#stPartial').hidden=ripped; $('#stRipped').hidden=!ripped; }, REDUCED?0:250);
-  $('#ripLabel').textContent = ripped ? 'Ripped. You’re the first one in.' : 'Tab’s off. Click to rip it the rest of the way.';
+  $('#ripLabel').textContent = ripped ? 'Ripped. You’re the first one in.' : RIP_HINT;
 });
 
 /* ---- parts ---- */
@@ -734,7 +829,7 @@ function render(){
   const f=val('fly'), fk=ease(f);
   const fw=big.w+(small.w-big.w)*fk, fx=big.x+(small.x-big.x)*fk, fy=big.y+(small.y-big.y)*fk-Math.sin(fk*Math.PI)*H*.12;
   logoWrap.style.transform=`translate(${fx}px,${fy}px) scale(${fw/big.w}) rotate(${Math.sin(fk*Math.PI)*-8}deg)`;
-  navLinks.forEach((a,i)=>{ const k=pop(clamp(f*1.6-.5-i*.15)); a.style.opacity=k?1:0; a.style.transform=`translateY(${(1-k)*-30}px)`; a.style.pointerEvents=k?'auto':'none'; });
+  navLinks.forEach((a,i)=>{ const k=pop(clamp(f*1.6-.5-i*.15)); a.style.opacity=k?1:0; a.style.transform=k>=1?'none':`translateY(${(1-k)*-30}px)`; a.style.pointerEvents=k?'auto':'none'; });
 
   const sh=val('shapes');
   shapeEls.forEach(([el,d,par])=>{ const k=pop(clamp((sh-d)/(1-d))); el.setAttribute('transform',`translate(${(mx-.5)*-par} ${(1-k)*1000+(my-.5)*-10})`); });
@@ -744,9 +839,9 @@ function render(){
   const moving=Math.abs(tgt-jShown)>.004;
   const bi=val('bagIn'), bk=pop(bi);
   const L=route.getTotalLength(); if(!L) return; if(!endFrac) endFrac=findFrac(970);
-  const pt=route.getPointAtLength(L*(.02+jShown*(endFrac-.02)));
+  const pt=route.getPointAtLength(L*(startFrac+jShown*(endFrac-startFrac)));
   const ctm=route.getScreenCTM(); if(!ctm||!ctm.a) return;
-  const sx=ctm.a, bh=Math.max(W<820?105:150,270*sx), bw=bh*900/970;
+  const sx=ctm.a, bh=stacked?285*sx:Math.max(W<820?105:150,270*sx), bw=bh*900/970;
   const hop=moving?Math.abs(Math.sin(jShown*Math.PI*14))*20*sx:0;
   const off=Math.min(scrollY, H*1.2);
   const px=ctm.a*pt.x+ctm.e, py=ctm.d*pt.y+ctm.f+off;

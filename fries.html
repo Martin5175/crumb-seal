@@ -18,6 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A takeout bag closed with a Crumb Seal sticker: First bite rights.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/russo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 
 @font-face{font-family:'Russo One';src:url(fonts/russo.woff2) format('woff2');font-display:swap}
@@ -140,7 +141,7 @@ form.box button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 
 @media (max-width:820px){
   #copy{left:6vw;right:6vw;top:13vh;max-width:none}
-  nav a:not(.btn){display:none}
+  nav > a:not(.btn){display:none}
   #closeup .grid,.steps,#kitchens .grid,form.box{grid-template-columns:1fr}
   #dots{right:10px}
 }
@@ -192,6 +193,68 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
 #sachet{cursor:pointer;outline:none}
 #sachet:focus-visible .sachet-body{stroke:#3ED6A0;stroke-width:4}
 
+
+/* ---------- phones and portrait tablets ---------- */
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-aspect-ratio: 9/10), (max-width: 600px){
+  nav{height:72px;padding:0 16px;gap:12px}
+  nav a.btn{font-size:14px;padding:11px 14px;border-radius:11px;white-space:nowrap}
+  .dd-btn{font-size:15px;padding:10px 2px;gap:5px;white-space:nowrap}
+  .dd-menu{position:fixed;left:16px;right:16px;top:70px;min-width:0}
+  #copy{left:20px;right:20px;top:84px;max-width:none;width:auto;gap:12px}
+  #copy .kicker{font-size:13px}
+  #copy p{font-size:17px;max-width:none}
+  #copy .rip{font-size:28px}
+  .cta{font-size:16px;padding:13px 18px;border-radius:12px}
+  #copy .ctas{gap:10px}
+  #dots{right:8px}
+  section.panel{padding:76px 20px}
+  #pack .wrap{padding:0 20px}
+  .steps{margin-top:36px}
+  .marquee{margin-top:36px}
+  .step{padding:26px;min-height:0}
+  #closeup .grid,#kitchens .grid{gap:36px}
+  form.box{padding:22px;gap:14px}
+  form.box button{justify-self:stretch}
+  .site-foot{padding:52px 20px 40px}
+}
+.dd-ico{display:none}
+@media (max-aspect-ratio: 9/10), (max-width: 600px){ #dots{display:none} }
+/* small phones: Packaging becomes a square menu button */
+@media (max-width: 374px){
+  nav{gap:10px}
+  .dd-btn{font-size:0;gap:0;width:44px;height:44px;padding:0;justify-content:center;border-radius:12px;box-shadow:inset 0 0 0 2px rgba(255,253,246,.6)}
+  .dd-btn > svg:not(.dd-ico){display:none}
+  .dd-btn .dd-ico{display:block;width:18px;height:18px;fill:currentColor}
+  .dd-btn[aria-expanded="true"]{background:var(--cream);color:var(--blue)}
+  .dd-btn:hover{text-decoration:none}
+  .dd-btn[aria-expanded="true"] .dd-ico{transform:none}
+}
+/* portrait tablets: same stacked layout, desktop-size type */
+@media (min-width: 601px) and (max-aspect-ratio: 9/10){
+  nav{height:88px;padding:0 5vw;gap:28px}
+  nav a.btn{font-size:16px;padding:13px 22px}
+  .dd-btn{font-size:16px}
+  .dd-menu{position:absolute;left:auto;right:-20px;top:calc(100% + 10px);min-width:270px}
+  #copy{left:6vw;right:6vw;top:13vh;gap:18px}
+  #copy .kicker,#count{font-size:15px}
+  #copy p,.ttl p{font-size:22px}
+  #copy .rip{font-size:38px}
+  .cta{font-size:18px;padding:16px 26px}
+  #navLogo{left:5vw;top:30px;width:190px}
+}
+
+@media (max-aspect-ratio: 9/10), (max-width: 600px){
+  #navLogo{left:16px;top:24px;width:min(116px,29vw)}
+  /* on a phone the first line and the dip line share one spot: the dip line takes over at the last step */
+  #copy{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;row-gap:12px}
+  #copy h1{font-size:clamp(30px,9vw,46px)}
+  #copy .p1{grid-row:3 / span 2;grid-column:1;align-self:start}
+  #copy .rip{grid-row:3;grid-column:1;font-size:26px}
+  #copy .p2{grid-row:4;grid-column:1}
+  #copy .p1,#copy .p2{font-size:16px;max-width:none}
+  #copy .ctas{grid-row:5}
+}
 </style>
 </head>
 <body>
@@ -207,7 +270,7 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
     </defs>
     <rect x="-200" y="0" width="2000" height="900" fill="#2350F0"/>
     <g aria-hidden="true">
-      <path d="M1320,150 L1700,150 L1700,540 L1530,440 L1400,490 Z" fill="#FFD12E" stroke="#FFD12E" stroke-width="30" stroke-linejoin="round"/>
+      <path id="yShape" d="M1320,150 L1700,150 L1700,540 L1530,440 L1400,490 Z" fill="#FFD12E" stroke="#FFD12E" stroke-width="30" stroke-linejoin="round"/>
       <rect x="1230" y="300" width="40" height="40" rx="10" fill="#3ED6A0" transform="rotate(14 1250 320)"/>
       <rect x="760" y="120" width="22" height="22" rx="6" fill="#FFFDF6" transform="rotate(-20 771 131)"/>
       <rect x="-200" y="620" width="2000" height="80" fill="#1B3FC4"/>
@@ -265,6 +328,7 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
   </g></g>
     <path id="stream" d="M1389,743 C1360,620 1180,490 1010,574" fill="none" stroke="#C8261B" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
     <g id="sachet" role="button" tabindex="0" aria-label="Tear the ketchup packet open" transform="translate(1330 788) rotate(-10)">
+      <rect x="-120" y="-95" width="240" height="170" fill="#000" fill-opacity="0"/>
       <ellipse cx="4" cy="40" rx="70" ry="8" fill="#0E1E5C" opacity=".2"/>
       <g id="sachetBody">
         <path class="sachet-body" d="M-70,-30 Q-70,-38 -62,-38 L40,-38 L70,-10 L70,30 Q70,38 62,38 L-62,38 Q-70,38 -70,30 Z" fill="#D62D20"/>
@@ -291,8 +355,8 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
   <nav aria-label="Main">
     <a class="ni" href="#ride">The ride</a>
     <div class="ni dd">
-      <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddMenu">Packaging <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <ul class="dd-menu" id="ddMenu" role="menu" hidden><li><a role="menuitem" href="index.html#home" data-page="bag"><img src="p2/bag.webp" alt="" width="44" height="44"><span>Typical Bag</span></a></li><li><a role="menuitem" href="fries.html" aria-current="page" data-page="fries"><img src="p2/fries.webp" alt="" width="44" height="44"><span>Fry Box</span></a></li><li><a role="menuitem" href="boxes.html" data-page="boxes"><img src="p2/box.webp" alt="" width="44" height="44"><span>Boxes & Bowls</span></a></li></ul>
+      <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddMenu"><svg class="dd-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="11" y="2" width="7" height="7" rx="2"/><rect x="2" y="11" width="7" height="7" rx="2"/><rect x="11" y="11" width="7" height="7" rx="2"/></svg>Packaging <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul class="dd-menu" id="ddMenu" role="menu" hidden><li><a role="menuitem" href="index.html#home" data-page="bag"><img src="p2/thumb-bag.webp" alt="" width="44" height="44" decoding="async"><span>Typical Bag</span></a></li><li><a role="menuitem" href="fries.html" aria-current="page" data-page="fries"><img src="p2/thumb-fries.webp" alt="" width="44" height="44" decoding="async"><span>Fry Box</span></a></li><li><a role="menuitem" href="boxes.html" data-page="boxes"><img src="p2/thumb-box.webp" alt="" width="44" height="44" decoding="async"><span>Boxes & Bowls</span></a></li></ul>
     </div>
     <a class="ni btn" href="#kitchens">For kitchens</a>
   </nav>
@@ -423,8 +487,31 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
 <script>
 
 (() => {
-const {setT,jump,val,pop,ease,hump,clamp,rnd,steps,loop,navIn,mouse,REDUCED} = CS;
+const {setT,jump,val,pop,ease,hump,clamp,rnd,steps,loop,navIn,mouse,REDUCED,STACK} = CS;
 const $=s=>document.querySelector(s);
+const scene=$('#scene'), copy=$('#copy'), p1=$('#p1');
+/* phone: the copy sits on top; the cup and the ketchup packet fill the rest of the screen, centered */
+let stacked=false;
+function layout(){
+  const W=innerWidth, H=innerHeight; if(!W||!H) return;
+  stacked=STACK.matches;
+  if(stacked){
+    const top=copy.offsetTop+copy.offsetHeight+10, avail=Math.max(160,H-top);
+    const X0=855, X1=1415, Y0=228, Y1=880;
+    const k=Math.min(W/(X1-X0), avail/(Y1-Y0)), vw=W/k, vh=H/k, vx=(X0+X1)/2-vw/2, vy=Y1-vh;
+    scene.setAttribute('viewBox',`${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+    scene.setAttribute('preserveAspectRatio','xMidYMid meet');
+    // keep the yellow shape out from behind the buttons
+    $('#yShape').setAttribute('transform',`translate(60 ${Math.max(0,(top+12)/k+vy-150).toFixed(1)})`);
+  } else {
+    $('#yShape').removeAttribute('transform');
+    scene.setAttribute('viewBox','0 0 1600 900');
+    scene.setAttribute('preserveAspectRatio','xMidYMax slice');
+    p1.style.opacity='';
+  }
+}
+layout(); addEventListener('resize',layout);
+if('ResizeObserver' in window) new ResizeObserver(()=>layout()).observe(copy); addEventListener('load',layout); document.fonts.ready.then(layout);
 const lid=$('#lid'), friesWrap=$('#friesWrap'), steam=$('#steam'), cupPos=$('#cupPos'), ketchup=$('#ketchup');
 const stream=$('#stream'), sachet=$('#sachet'), sachetBody=$('#sachetBody'), tearPiece=$('#tearPiece'), hint=$('#hint');
 const w1=[...document.querySelectorAll('#h1 .word')], wp1=[...document.querySelectorAll('#p1 .word')], wp2=[...document.querySelectorAll('#p2 .word')];
@@ -466,6 +553,7 @@ loop(() => {
   ripline.style.opacity=rk>0?1:0;
   ripline.style.transform=`scale(${rk}) rotate(${(1-rk)*-10}deg)`;
   ripline.style.letterSpacing=(.22*hump((d-.27)/.45)).toFixed(3)+'em';
+  if(stacked) p1.style.opacity=(1-clamp(d/.22)).toFixed(2);   // phone: the dip line takes the first line's spot
   wp2.forEach((el,i)=>{ const k=ease(clamp((d-.45-i*.03)/.2)); el.style.opacity=k; el.style.transform=`translateY(${(1-k)*14}px)`; });
   const bk=ease(clamp((d-.7)/.3));
   ctas.style.opacity=bk; ctas.style.transform=`translateY(${(1-bk)*10}px) scale(${.96+.04*bk})`; ctas.style.pointerEvents=bk>.5?'auto':'none';
