@@ -1,0 +1,29 @@
+/* Crumb Seal: shared rules for every page (loaded after each page's own styles). */
+
+/* ---------- header: stays put; a solid bar slides in once the page moves ---------- */
+.site-head{position:fixed;left:0;right:0;top:0;height:0;z-index:30}
+.site-head::before{content:"";position:absolute;left:0;right:0;top:0;height:88px;background:var(--blue);box-shadow:0 8px 24px rgba(14,30,92,.2);opacity:0;transition:opacity .25s;pointer-events:none}
+.scrolled .site-head::before{opacity:1}
+section.panel{scroll-margin-top:72px}
+
+/* ---------- Packaging: a plain dropdown ---------- */
+.dd-menu{background:#fff;border-radius:12px;padding:6px;min-width:220px;right:0;gap:2px;box-shadow:0 14px 34px rgba(14,30,92,.24),0 1px 2px rgba(14,30,92,.08)}
+.dd-menu a{min-height:44px;padding:10px 14px;border-radius:8px;font-weight:600;font-size:16px;color:var(--ink);gap:0}
+.dd-menu a:hover,.dd-menu a:focus-visible{background:#EEF1F8;outline:none}
+.dd-menu a[aria-current="page"]{box-shadow:none;color:var(--blue);font-weight:700}
+.dd-menu .m-only{display:none;border-top:1px solid #E6E8EF;margin-top:4px;padding-top:4px}
+@media (max-width:820px){ .dd-menu .m-only{display:block} }
+@media (max-width:600px){
+  .site-head::before{height:72px}
+  .dd-menu{position:fixed;left:auto;right:16px;top:68px;width:min(260px,calc(100vw - 32px));min-width:0}
+  #copy{top:calc(72px + 5vh)}               /* a little air under the header */
+}
+
+/* ---------- product showcase: GPU-only slide, edge fades without a mask ---------- */
+.marquee{-webkit-mask-image:none;mask-image:none;position:relative}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:6%;min-width:22px;z-index:2;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--deep),rgba(27,63,196,0))}
+.marquee::after{right:0;background:linear-gradient(270deg,var(--deep),rgba(27,63,196,0))}
+.track{animation-name:slide3d;transform:translate3d(0,0,0);backface-visibility:hidden}
+@keyframes slide3d{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - 18px),0,0)}}
+@media (prefers-reduced-motion:reduce){ .track{animation-play-state:paused} }

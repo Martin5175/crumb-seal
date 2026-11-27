@@ -22,7 +22,7 @@ window.CS = (() => {
   /* phones and portrait tablets: copy on top, the scene fills the rest of the screen */
   const STACK = matchMedia('(max-aspect-ratio: 9/10), (max-width: 600px)');
   /* never rip or drop crumbs on these */
-  const NO_RIP = 'a,button,input,textarea,label,nav,[role=button],.no-rip';
+  const NO_RIP = 'a,button,input,textarea,label,nav,header,[role=button],.no-rip';
 
   /* steps: pos = scroll distance of each step in "full scrolls" (½ allowed) */
   function steps({pos, onStep, start=0}){
@@ -54,6 +54,7 @@ window.CS = (() => {
     const fwd=()=>{ if(cur===LAST) return release(); let i=cur+1; while(i<LAST && pos[i]%1) i++; goTo(i); };
     const back=()=>{ let i=cur-1; while(i>0 && pos[i]%1) i--; goTo(i); };
     onSwipe(dir=>dir>0?fwd():back());
+    canBack=()=>cur>0;
     addEventListener('keydown', e=>{
       if(!atTop() || e.target.closest('input,textarea,button,a,[role=button]')) return;
       const fwd=['ArrowDown','PageDown',' '].includes(e.key), back=['ArrowUp','PageUp'].includes(e.key);
@@ -82,26 +83,30 @@ window.CS = (() => {
   const GAP=[0,0,4,8,11,11,11,9,7,5,4,4,4], DOTS=[1,1,.6,.2,0,0,0,0,0,0,0,0,0], OP=[1,1,1,1,1,1,1,1,1,1,.7,.4,.15];
   function ripAt(x,y,n=14){
     const L=95+Math.random()*35, ang=(Math.random()-.5)*70;
-    const g=document.createElementNS(NS,'g'); g.setAttribute('transform',`translate(${x} ${y}) rotate(${ang.toFixed(1)})`);
-    const slit=document.createElementNS(NS,'path'); slit.setAttribute('fill','rgba(14,30,92,.62)'); slit.setAttribute('stroke','#FFFDF6'); slit.setAttribute('stroke-width','1.6'); slit.setAttribute('stroke-linejoin','round');
-    const perf=document.createElementNS(NS,'path'); perf.setAttribute('d',`M${-L/2},0 H${L/2}`); perf.setAttribute('fill','none');
-    perf.setAttribute('stroke','#FFFDF6'); perf.setAttribute('stroke-width','2.4'); perf.setAttribute('stroke-linecap','round'); perf.setAttribute('stroke-dasharray','0.1 6');
-    g.append(slit,perf); rl.appendChild(g); rips.push({g,slit,perf,L,f:0,x,y,ang,n});
+    const grp=document.createElementNS(NS,'g'); grp.setAttribute('transform',`translate(${x} ${y}) rotate(${ang.toFixed(1)})`);
+    const mk=(fill,stroke)=>{ const p=document.createElementNS(NS,'path'); p.setAttribute('fill',fill); if(stroke){ p.setAttribute('stroke',stroke); p.setAttribute('stroke-width','1.6'); p.setAttribute('stroke-linejoin','round'); p.setAttribute('stroke-linecap','round'); } return p; };
+    const slit=mk('rgba(14,30,92,.62)'), eTop=mk('none','#FFFDF6'), eBot=mk('none','#FFFDF6');
+    const perf=document.createElementNS(NS,'path'); perf.setAttribute('d',`M${-L/2},0 H${L/2}`);
+    perf.setAttribute('stroke','#FFFDF6'); perf.setAttribute('stroke-width','2.4'); perf.setAttribute('stroke-linecap','round'); perf.setAttribute('stroke-dasharray','0.1 6'); perf.setAttribute('fill','none');
+    grp.append(slit,eTop,eBot,perf); rl.appendChild(grp);
+    rips.push({g:grp,slit,eTop,eBot,perf,L,f:0,x,y,ang,n});
   }
+  /* the rip is two torn edges: they open up in the middle and run toward each other at the ends,
+     but never meet (no closed, rounded ends). A thin gap stays visible all the way along. */
   function drawRip(r){
     const gap=GAP[r.f], half=r.L/2, xs=[]; for(let x=-half;x<=half+.01;x+=2.5) xs.push(x);
-    const tooth=x=>{ const m=((x+half)%10+10)%10; return (m>2.5&&m<7.5)?2.4:0; };
-    const w=x=>gap/2*(.62+.38*(1-Math.pow(x/half,2))), o=Math.min(1,gap/3);
-    const up=xs.map(x=>[x,-w(x)-tooth(x)*o]), dn=xs.map(x=>[x,w(x)-tooth(x)*o+2.4*o]);
-    const f=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+    const tooth=(x,ph)=>{ const m=((x+half+ph)%10+10)%10; return (m>2.5&&m<7.5)?2.2:0; };   // flat-topped teeth, like the sticker edge
+    const w=x=>gap/2*(.42+.58*Math.pow(1-Math.pow(x/half,2),.75)) + (gap>0?1.2:0);   // wide in the middle, still clearly apart at the ends
+    const o=Math.min(1,gap/3);
+    const up=xs.map(x=>[x,-w(x)-tooth(x,0)*o*(w(x)/(gap/2||1))]);
+    const dn=xs.map(x=>[x, w(x)+tooth(x,5)*o*(w(x)/(gap/2||1))]);
+    const f=p=>p[0].toFixed(1)+','+p[1].toFixed(1), line=a=>'M'+f(a[0])+a.slice(1).map(p=>' L'+f(p)).join('');
     if(gap>0){
-      const rE=Math.max(1,(dn[dn.length-1][1]-up[up.length-1][1])/2), rS=Math.max(1,(dn[0][1]-up[0][1])/2);
-      let d='M'+f(up[0])+up.slice(1).map(p=>' L'+f(p)).join('');
-      d+=` A${rE.toFixed(1)},${rE.toFixed(1)} 0 0 1 ${f(dn[dn.length-1])}`+dn.slice(0,-1).reverse().map(p=>' L'+f(p)).join('');
-      d+=` A${rS.toFixed(1)},${rS.toFixed(1)} 0 0 1 ${f(up[0])} Z`;
-      r.slit.setAttribute('d',d);
-    } else r.slit.setAttribute('d','M0,0');
-    r.perf.setAttribute('opacity',DOTS[r.f]); r.g.setAttribute('opacity',OP[r.f]);
+      r.slit.setAttribute('d', line(up)+dn.slice().reverse().map(p=>' L'+f(p)).join('')+' Z');
+      r.eTop.setAttribute('d', line(up)); r.eBot.setAttribute('d', line(dn));
+    } else { r.slit.setAttribute('d','M0,0'); r.eTop.setAttribute('d','M0,0'); r.eBot.setAttribute('d','M0,0'); }
+    r.perf.setAttribute('opacity',DOTS[r.f]);
+    r.g.setAttribute('opacity',OP[r.f]);
   }
   addEventListener('pointerdown', e=>{
     if(e.pointerType!=='mouse' || e.button!==0 || REDUCED || !atTop()) return;   // touch rips on tap, below
@@ -112,6 +117,7 @@ window.CS = (() => {
   /* touch on the story screen: a swipe moves the story, a tap (not on a link or button) rips */
   const swipeFns=[], tapFns=[], moveFns=[];
   function onSwipe(fn){ swipeFns.push(fn); }
+  let canBack=()=>false;
   function onTap(fn){ tapFns.push(fn); }
   function onTouchMove(fn){ moveFns.push(fn); }
   let tg=null;
@@ -125,6 +131,8 @@ window.CS = (() => {
     const t=e.touches[0], dx=t.clientX-tg.x0, dy=tg.y0-t.clientY;
     if(Math.hypot(dx,dy)>10) tg.moved=true;
     if(!tg.top || !atTop()) return;          // started below the story: normal scrolling
+    if(tg.native===undefined) tg.native = dy<0 && !canBack();   // pulling down with nothing to go back to: pull-to-refresh
+    if(tg.native) return;
     e.preventDefault();
     moveFns.forEach(fn=>fn(t.clientX,t.clientY));
     if(tg.used || Math.abs(dy)<28 || Math.abs(dy)<Math.abs(dx)) return;
@@ -141,7 +149,7 @@ window.CS = (() => {
 
   /* the story screen scrolls away with the page */
   const stage=document.getElementById('stage');
-  const onScroll=()=>{ stage.style.transform='translateY('+(-Math.min(scrollY,innerHeight*1.2))+'px)'; };
+  const onScroll=()=>{ stage.style.transform='translateY('+(-Math.min(scrollY,innerHeight*1.2))+'px)'; stage.style.visibility=scrollY>innerHeight*1.25?'hidden':''; };
   addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll);
   if('scrollRestoration' in history) history.scrollRestoration='manual';
 
@@ -155,6 +163,11 @@ window.CS = (() => {
   function loop(render){
     const tick=()=>{
       try{
+        if(scrollY>innerHeight*1.25){            // the story is off screen: rest, keep the main thread free for scrolling
+          if(crumbs.length){ crumbs.forEach(c=>c.el.remove()); crumbs=[]; }
+          if(rips.length){ rips.forEach(k=>k.g.remove()); rips=[]; }
+          setTimeout(tick,1000/FPS); return;
+        }
         if(innerWidth && innerHeight) render();
         crumbs=crumbs.filter(c=>{ c.vy+=2.2; c.x+=c.vx; c.y+=c.vy; c.r+=37; c.life--; c.el.style.transform=`translate(${c.x}px,${c.y}px) rotate(${c.r}deg)`; c.el.style.opacity=c.life<4?.4:1; if(c.life<=0){c.el.remove();return false} return true; });
         rips=rips.filter(k=>{

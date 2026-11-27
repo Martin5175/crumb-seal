@@ -34,7 +34,6 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--cream);backgrou
 a{color:inherit}
 h1,h2,h3{font-family:'Russo One',Inter,sans-serif;font-weight:400;margin:0}
 #runway{height:100vh;height:100svh}
-html,body{overscroll-behavior-y:none}
 #dots{transition:opacity .3s}
 .finale{position:relative;z-index:2}
 #cracks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;overflow:visible}
@@ -256,6 +255,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   #copy .ctas{grid-row:5}
 }
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div id="stage">
@@ -271,7 +271,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <rect x="-200" y="0" width="2000" height="900" fill="#2350F0"/>
     <g aria-hidden="true">
       <path id="yShape" d="M1320,150 L1700,150 L1700,540 L1530,440 L1400,490 Z" fill="#FFD12E" stroke="#FFD12E" stroke-width="30" stroke-linejoin="round"/>
-      <rect x="1230" y="300" width="40" height="40" rx="10" fill="#3ED6A0" transform="rotate(14 1250 320)"/>
+      <rect x="1420" y="590" width="40" height="40" rx="10" fill="#3ED6A0" transform="rotate(14 1440 610)"/>
       <rect x="760" y="120" width="22" height="22" rx="6" fill="#FFFDF6" transform="rotate(-20 771 131)"/>
       <rect x="-200" y="620" width="2000" height="80" fill="#1B3FC4"/>
     </g>
@@ -326,21 +326,23 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <path d="M-40,-300 q-10,-18 0,-36 q10,-18 0,-36"/><path d="M0,-312 q-10,-18 0,-36 q10,-18 0,-36"/><path d="M40,-300 q-10,-18 0,-36 q10,-18 0,-36"/>
     </g>
   </g></g>
-    <path id="stream" d="M1389,743 C1360,620 1180,490 1010,574" fill="none" stroke="#C8261B" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-    <g id="sachet" role="button" tabindex="0" aria-label="Tear the ketchup packet open" transform="translate(1330 788) rotate(-10)">
-      <rect x="-120" y="-95" width="240" height="170" fill="#000" fill-opacity="0"/>
-      <ellipse cx="4" cy="40" rx="70" ry="8" fill="#0E1E5C" opacity=".2"/>
+    <!-- the ketchup packet: tilted 35° to the left, held up beside the cup at lid height, a little away from it.
+         Tap: the low corner tears off and the ketchup pours down into the dip dock. -->
+    <ellipse cx="1262" cy="792" rx="46" ry="6" fill="#0E1E5C" opacity=".14" aria-hidden="true"/>
+    <path id="stream" d="M1236,452 C1190,452 1092,488 1056,570" fill="none" stroke="#C8261B" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="0 2" opacity="0"/>
+    <g id="sachet" role="button" tabindex="0" aria-label="Tear the ketchup packet open" transform="translate(1268 400) rotate(-35)">
+      <rect x="-110" y="-80" width="220" height="160" fill="#000" fill-opacity="0"/>
       <g id="sachetBody">
-        <path class="sachet-body" d="M-70,-30 Q-70,-38 -62,-38 L40,-38 L70,-10 L70,30 Q70,38 62,38 L-62,38 Q-70,38 -70,30 Z" fill="#D62D20"/>
-        <path d="M-66,-34 H36 M-66,34 H66" stroke="#FF6B5C" stroke-width="3" stroke-dasharray="3 3"/>
-        <text x="-2" y="8" text-anchor="middle" font-family="'Russo One',Inter,sans-serif" font-size="20" fill="#FFFDF6">KETCHUP</text>
-        <circle cx="-48" cy="20" r="7" fill="#FFFDF6" opacity=".9"/><path d="M-48,13 l3,-4" stroke="#3ED6A0" stroke-width="3" stroke-linecap="round"/>
+        <path class="sachet-body" d="M-70,-30 Q-70,-38 -62,-38 L62,-38 Q70,-38 70,-30 L70,30 Q70,38 62,38 L-40,38 L-70,8 Z" fill="#D62D20"/>
+        <path d="M-66,-34 H66 M-36,34 H66" stroke="#FF6B5C" stroke-width="3" stroke-dasharray="3 3"/>
+        <text x="6" y="8" text-anchor="middle" font-family="'Russo One',Inter,sans-serif" font-size="20" fill="#FFFDF6">KETCHUP</text>
+        <circle cx="50" cy="-20" r="7" fill="#FFFDF6" opacity=".9"/><path d="M50,-27 l3,-4" stroke="#3ED6A0" stroke-width="3" stroke-linecap="round"/>
       </g>
-      <g id="tearPiece"><path d="M40,-38 L62,-38 Q70,-38 70,-30 L70,-10 Z" fill="#D62D20"/><path d="M40,-38 L44,-31 L49,-30 L52,-24 L57,-23 L60,-17 L66,-15 L70,-10" fill="none" stroke="#FF6B5C" stroke-width="2"/></g>
+      <g id="tearPiece"><path d="M-40,38 L-62,38 Q-70,38 -70,30 L-70,8 Z" fill="#D62D20"/><path d="M-40,38 L-44,31 L-49,30 L-52,24 L-57,23 L-60,17 L-66,15 L-70,8" fill="none" stroke="#FF6B5C" stroke-width="2"/></g>
     </g>
     <g id="hint" opacity="0" aria-hidden="true">
-      <text x="1330" y="696" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="#FFFDF6">Tap the ketchup</text>
-      <path d="M1330,706 v22 m-8,-8 l8,8 l8,-8" fill="none" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="1268" y="300" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="#FFFDF6">Tap the ketchup</text>
+      <path d="M1268,310 v18 m-8,-8 l8,8 l8,-8" fill="none" stroke="#FFFDF6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
   </svg>
   <div id="copy">
@@ -349,19 +351,22 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <p class="p1" id="p1"><span class="word">Rip</span> <span class="word">the</span> <span class="word">seal,</span> <span class="word">the</span> <span class="word">lid</span> <span class="word">flips</span> <span class="word">back.</span> <span class="word">The</span> <span class="word">vents</span> <span class="word">kept</span> <span class="word">them</span> <span class="word">crisp.</span></p>
     <div class="rip" id="ripline">Tear. Dip. Done.</div>
     <p class="p2" id="p2"><span class="word">The</span> <span class="word">dip</span> <span class="word">dock</span> <span class="word">holds</span> <span class="word">the</span> <span class="word">sauce</span> <span class="word">right</span> <span class="word">where</span> <span class="word">you</span> <span class="word">dip.</span></p>
-    <div class="ctas" id="ctas"><a class="cta" href="#kitchens">Get Fry Boxes</a><a class="cta ghost" href="boxes.html">See Boxes &amp; Bowls</a></div>
+    <div class="ctas" id="ctas"><a class="cta" href="#kitchens">Get Fry Boxes</a><a class="cta ghost" href="/boxes">See Boxes &amp; Bowls</a></div>
   </div>
 
+</div>
+<header class="site-head">
+  <a id="navLogo" href="/" aria-label="Crumb Seal home"><svg viewBox="-4 -40 880 144" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><mask id="mNav" maskUnits="userSpaceOnUse" x="-200" y="-200" width="600" height="500"><rect x="-200" y="-200" width="600" height="500" fill="#fff"/><circle cx="62" cy="2" r="16" fill="#000"/><circle cx="59" cy="21" r="12" fill="#000"/></mask></defs><g><g mask="url(#mNav)"><path d="M64,14 H14 V86 H88" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><path d="M116,100 V14 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><rect x="65.0" y="-17.0" width="10" height="10" rx="3.0" fill="#FFFDF6" transform="rotate(18 70 -12)"/><rect x="80.5" y="-29.5" width="7" height="7" rx="2.1" fill="#FFFDF6" transform="rotate(-22 84 -26)"/><rect x="55.5" y="-32.5" width="5" height="5" rx="1.5" fill="#FFFDF6" transform="rotate(40 58 -30)"/><g transform="translate(148,0)"><path d="M14,0 V86 H66 V0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(244,0)"><path d="M14,100 V14 H94 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M54,14 V64" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(368,0)"><path d="M14,14 H62 V50 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M14,50 H70 V86 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(502,0)"><path d="M80,14 H14 V50 H66 V86 H0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(598,0)"><path d="M78,14 H14 V86 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(702,0)"><path d="M14,100 V14 H66 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(798,0)"><path d="M14,0 V86 H74" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g><path d="M631,38 H749 Q752,38 752,41 V59 Q752,62 749,62 H631 Q628,62 628,59 V41 Q628,38 631,38 Z" fill="#FFD12E" stroke="#2350F0" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M627.5,62.5 L627.5,54 L636,62.5 Z" fill="#2350F0"/><path d="M628,54 L636,54 L636,62 Z" fill="#ffffff" opacity="0.85"/><path d="M637,37.5 l2.5,4 l2.5,-4 Z" fill="#2350F0"/><path d="M639.5,50.0 H746" stroke="#2350F0" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.62" fill="none"/></g></svg></a>
   <nav aria-label="Main">
-    <a class="ni" href="#ride">The ride</a>
+    <a class="ni" href="/ride">The ride</a>
     <div class="ni dd">
       <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ddMenu"><svg class="dd-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="11" y="2" width="7" height="7" rx="2"/><rect x="2" y="11" width="7" height="7" rx="2"/><rect x="11" y="11" width="7" height="7" rx="2"/></svg>Packaging <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <ul class="dd-menu" id="ddMenu" role="menu" hidden><li><a role="menuitem" href="index.html#home" data-page="bag"><img src="p2/thumb-bag.webp" alt="" width="44" height="44" decoding="async"><span>Typical Bag</span></a></li><li><a role="menuitem" href="fries.html" aria-current="page" data-page="fries"><img src="p2/thumb-fries.webp" alt="" width="44" height="44" decoding="async"><span>Fry Box</span></a></li><li><a role="menuitem" href="boxes.html" data-page="boxes"><img src="p2/thumb-box.webp" alt="" width="44" height="44" decoding="async"><span>Boxes & Bowls</span></a></li></ul>
+      <ul class="dd-menu" id="ddMenu" role="menu" hidden><li><a role="menuitem" href="/" data-page="bag"><span>Typical Bag</span></a></li><li><a role="menuitem" href="/fries" aria-current="page" data-page="fries"><span>Fry Box</span></a></li><li><a role="menuitem" href="/boxes" data-page="boxes"><span>Boxes & Bowls</span></a></li><li class="m-only" role="none"><a role="menuitem" href="/ride">The ride</a></li></ul>
     </div>
     <a class="ni btn" href="#kitchens">For kitchens</a>
   </nav>
-  <a id="navLogo" href="index.html#home" aria-label="Crumb Seal home"><svg viewBox="-4 -40 880 144" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><mask id="mNav" maskUnits="userSpaceOnUse" x="-200" y="-200" width="600" height="500"><rect x="-200" y="-200" width="600" height="500" fill="#fff"/><circle cx="62" cy="2" r="16" fill="#000"/><circle cx="59" cy="21" r="12" fill="#000"/></mask></defs><g><g mask="url(#mNav)"><path d="M64,14 H14 V86 H88" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><path d="M116,100 V14 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><rect x="65.0" y="-17.0" width="10" height="10" rx="3.0" fill="#FFFDF6" transform="rotate(18 70 -12)"/><rect x="80.5" y="-29.5" width="7" height="7" rx="2.1" fill="#FFFDF6" transform="rotate(-22 84 -26)"/><rect x="55.5" y="-32.5" width="5" height="5" rx="1.5" fill="#FFFDF6" transform="rotate(40 58 -30)"/><g transform="translate(148,0)"><path d="M14,0 V86 H66 V0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(244,0)"><path d="M14,100 V14 H94 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M54,14 V64" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(368,0)"><path d="M14,14 H62 V50 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M14,50 H70 V86 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(502,0)"><path d="M80,14 H14 V50 H66 V86 H0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(598,0)"><path d="M78,14 H14 V86 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(702,0)"><path d="M14,100 V14 H66 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(798,0)"><path d="M14,0 V86 H74" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g><path d="M631,38 H749 Q752,38 752,41 V59 Q752,62 749,62 H631 Q628,62 628,59 V41 Q628,38 631,38 Z" fill="#FFD12E" stroke="#2350F0" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M627.5,62.5 L627.5,54 L636,62.5 Z" fill="#2350F0"/><path d="M628,54 L636,54 L636,62 Z" fill="#ffffff" opacity="0.85"/><path d="M637,37.5 l2.5,4 l2.5,-4 Z" fill="#2350F0"/><path d="M639.5,50.0 H746" stroke="#2350F0" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.62" fill="none"/></g></svg></a>
-</div>
+</header>
+
 <main>
   <div id="runway"></div>
   <div class="finale">
@@ -371,7 +376,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <h2 style="margin-top:14px">The whole order, made to seal.</h2>
       </div>
       <div class="marquee" aria-label="Crumb Seal products">
-        <div class="track"><a class="prod" href="index.html#home"><span class="shape" style="--c:var(--cream);--r:50%;--t:0deg"><img src="p2/bag.webp" alt="" loading="lazy"></span><h3>Typical Bag</h3><p>Folded shut and sealed across the fold.</p></a><a class="prod" href="boxes.html#box"><span class="shape" style="--c:var(--yellow);--r:38px;--t:-6deg"><img src="p2/box.webp" alt="" loading="lazy"></span><h3>Takeout Box</h3><p>The seal runs over the lid. Closed till it’s yours.</p></a><a class="prod" href="fries.html"><span class="shape" style="--c:var(--mint);--r:60% 40% 55% 45% / 50% 55% 45% 50%;--t:0deg"><img src="p2/fries.webp" alt="" loading="lazy"></span><h3>Fry Box</h3><p>A vented lid, a dip dock and the seal.</p></a><a class="prod" href="boxes.html#bowl"><span class="shape" style="--c:var(--cream);--r:38px;--t:8deg"><img src="p2/bowls.webp" alt="" loading="lazy"></span><h3>Salad Bowl</h3><p>The lid flips over into a plate.</p></a><a class="prod" href="boxes.html#carton"><span class="shape" style="--c:var(--yellow);--r:50%;--t:0deg"><img src="p2/carton.webp" alt="" loading="lazy"></span><h3>Carry Carton</h3><p>A handle on top, the seal across it.</p></a><a class="prod" href="index.html#home" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--cream);--r:50%;--t:0deg"><img src="p2/bag.webp" alt="" loading="lazy"></span><h3>Typical Bag</h3><p>Folded shut and sealed across the fold.</p></a><a class="prod" href="boxes.html#box" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--yellow);--r:38px;--t:-6deg"><img src="p2/box.webp" alt="" loading="lazy"></span><h3>Takeout Box</h3><p>The seal runs over the lid. Closed till it’s yours.</p></a><a class="prod" href="fries.html" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--mint);--r:60% 40% 55% 45% / 50% 55% 45% 50%;--t:0deg"><img src="p2/fries.webp" alt="" loading="lazy"></span><h3>Fry Box</h3><p>A vented lid, a dip dock and the seal.</p></a><a class="prod" href="boxes.html#bowl" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--cream);--r:38px;--t:8deg"><img src="p2/bowls.webp" alt="" loading="lazy"></span><h3>Salad Bowl</h3><p>The lid flips over into a plate.</p></a><a class="prod" href="boxes.html#carton" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--yellow);--r:50%;--t:0deg"><img src="p2/carton.webp" alt="" loading="lazy"></span><h3>Carry Carton</h3><p>A handle on top, the seal across it.</p></a></div>
+        <div class="track"><a class="prod" href="/"><span class="shape" style="--c:var(--cream);--r:50%;--t:0deg"><img src="p2/bag.webp" alt="" loading="lazy"></span><h3>Typical Bag</h3><p>Folded shut and sealed across the fold.</p></a><a class="prod" href="/boxes#box"><span class="shape" style="--c:var(--yellow);--r:38px;--t:-6deg"><img src="p2/box.webp" alt="" loading="lazy"></span><h3>Takeout Box</h3><p>The seal runs over the lid. Closed till it’s yours.</p></a><a class="prod" href="/fries"><span class="shape" style="--c:var(--mint);--r:60% 40% 55% 45% / 50% 55% 45% 50%;--t:0deg"><img src="p2/fries.webp" alt="" loading="lazy"></span><h3>Fry Box</h3><p>A vented lid, a dip dock and the seal.</p></a><a class="prod" href="/boxes#bowl"><span class="shape" style="--c:var(--cream);--r:38px;--t:8deg"><img src="p2/bowls.webp" alt="" loading="lazy"></span><h3>Salad Bowl</h3><p>The lid flips over into a plate.</p></a><a class="prod" href="/boxes#carton"><span class="shape" style="--c:var(--yellow);--r:50%;--t:0deg"><img src="p2/carton.webp" alt="" loading="lazy"></span><h3>Carry Carton</h3><p>A handle on top, the seal across it.</p></a><a class="prod" href="/" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--cream);--r:50%;--t:0deg"><img src="p2/bag.webp" alt="" loading="lazy"></span><h3>Typical Bag</h3><p>Folded shut and sealed across the fold.</p></a><a class="prod" href="/boxes#box" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--yellow);--r:38px;--t:-6deg"><img src="p2/box.webp" alt="" loading="lazy"></span><h3>Takeout Box</h3><p>The seal runs over the lid. Closed till it’s yours.</p></a><a class="prod" href="/fries" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--mint);--r:60% 40% 55% 45% / 50% 55% 45% 50%;--t:0deg"><img src="p2/fries.webp" alt="" loading="lazy"></span><h3>Fry Box</h3><p>A vented lid, a dip dock and the seal.</p></a><a class="prod" href="/boxes#bowl" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--cream);--r:38px;--t:8deg"><img src="p2/bowls.webp" alt="" loading="lazy"></span><h3>Salad Bowl</h3><p>The lid flips over into a plate.</p></a><a class="prod" href="/boxes#carton" aria-hidden="true" tabindex="-1"><span class="shape" style="--c:var(--yellow);--r:50%;--t:0deg"><img src="p2/carton.webp" alt="" loading="lazy"></span><h3>Carry Carton</h3><p>A handle on top, the seal across it.</p></a></div>
       </div>
     </section>
 <section class="panel" id="kitchens">
@@ -398,23 +403,23 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <footer class="site-foot">
       <div class="foot-grid">
         <div class="foot-brand">
-          <a href="index.html#home" aria-label="Crumb Seal home"><svg viewBox="-4 -40 880 144" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><mask id="mFoot" maskUnits="userSpaceOnUse" x="-200" y="-200" width="600" height="500"><rect x="-200" y="-200" width="600" height="500" fill="#fff"/><circle cx="62" cy="2" r="16" fill="#000"/><circle cx="59" cy="21" r="12" fill="#000"/></mask></defs><g><g mask="url(#mFoot)"><path d="M64,14 H14 V86 H88" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><path d="M116,100 V14 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><rect x="65.0" y="-17.0" width="10" height="10" rx="3.0" fill="#FFFDF6" transform="rotate(18 70 -12)"/><rect x="80.5" y="-29.5" width="7" height="7" rx="2.1" fill="#FFFDF6" transform="rotate(-22 84 -26)"/><rect x="55.5" y="-32.5" width="5" height="5" rx="1.5" fill="#FFFDF6" transform="rotate(40 58 -30)"/><g transform="translate(148,0)"><path d="M14,0 V86 H66 V0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(244,0)"><path d="M14,100 V14 H94 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M54,14 V64" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(368,0)"><path d="M14,14 H62 V50 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M14,50 H70 V86 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(502,0)"><path d="M80,14 H14 V50 H66 V86 H0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(598,0)"><path d="M78,14 H14 V86 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(702,0)"><path d="M14,100 V14 H66 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(798,0)"><path d="M14,0 V86 H74" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g><path d="M631,38 H749 Q752,38 752,41 V59 Q752,62 749,62 H631 Q628,62 628,59 V41 Q628,38 631,38 Z" fill="#FFD12E" stroke="#2350F0" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M627.5,62.5 L627.5,54 L636,62.5 Z" fill="#2350F0"/><path d="M628,54 L636,54 L636,62 Z" fill="#ffffff" opacity="0.85"/><path d="M637,37.5 l2.5,4 l2.5,-4 Z" fill="#2350F0"/><path d="M639.5,50.0 H746" stroke="#2350F0" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.62" fill="none"/></g></svg></a>
+          <a href="/" aria-label="Crumb Seal home"><svg viewBox="-4 -40 880 144" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><mask id="mFoot" maskUnits="userSpaceOnUse" x="-200" y="-200" width="600" height="500"><rect x="-200" y="-200" width="600" height="500" fill="#fff"/><circle cx="62" cy="2" r="16" fill="#000"/><circle cx="59" cy="21" r="12" fill="#000"/></mask></defs><g><g mask="url(#mFoot)"><path d="M64,14 H14 V86 H88" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><path d="M116,100 V14 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><rect x="65.0" y="-17.0" width="10" height="10" rx="3.0" fill="#FFFDF6" transform="rotate(18 70 -12)"/><rect x="80.5" y="-29.5" width="7" height="7" rx="2.1" fill="#FFFDF6" transform="rotate(-22 84 -26)"/><rect x="55.5" y="-32.5" width="5" height="5" rx="1.5" fill="#FFFDF6" transform="rotate(40 58 -30)"/><g transform="translate(148,0)"><path d="M14,0 V86 H66 V0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(244,0)"><path d="M14,100 V14 H94 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M54,14 V64" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(368,0)"><path d="M14,14 H62 V50 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/><path d="M14,50 H70 V86 H14 Z" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(502,0)"><path d="M80,14 H14 V50 H66 V86 H0" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(598,0)"><path d="M78,14 H14 V86 H78" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(702,0)"><path d="M14,100 V14 H66 V100" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g transform="translate(798,0)"><path d="M14,0 V86 H74" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linejoin="round" stroke-linecap="butt"/></g><g><path d="M631,38 H749 Q752,38 752,41 V59 Q752,62 749,62 H631 Q628,62 628,59 V41 Q628,38 631,38 Z" fill="#FFD12E" stroke="#2350F0" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M627.5,62.5 L627.5,54 L636,62.5 Z" fill="#2350F0"/><path d="M628,54 L636,54 L636,62 Z" fill="#ffffff" opacity="0.85"/><path d="M637,37.5 l2.5,4 l2.5,-4 Z" fill="#2350F0"/><path d="M639.5,50.0 H746" stroke="#2350F0" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.62" fill="none"/></g></svg></a>
           <p>Zero bites in transit.</p>
         </div>
         <div>
           <h4>Packaging</h4>
           <ul>
-            <li><a href="index.html#home">Typical Bag</a></li>
-            <li><a href="fries.html">Fry Box</a></li>
-            <li><a href="boxes.html">Boxes &amp; Bowls</a></li>
+            <li><a href="/">Typical Bag</a></li>
+            <li><a href="/fries">Fry Box</a></li>
+            <li><a href="/boxes">Boxes &amp; Bowls</a></li>
           </ul>
         </div>
         <div>
           <h4>Crumb Seal</h4>
           <ul>
-            <li><a href="index.html#closeup">The seal, up close</a></li>
-            <li><a href="index.html#ride">Counter to door</a></li>
-            <li><a href="index.html#pack">All products</a></li>
+            <li><a href="/#closeup">The seal, up close</a></li>
+            <li><a href="/ride">Counter to door</a></li>
+            <li><a href="#pack">All products</a></li>
             <li><a href="#kitchens">For kitchens</a></li>
           </ul>
         </div>
@@ -497,17 +502,19 @@ function layout(){
   stacked=STACK.matches;
   if(stacked){
     const top=copy.offsetTop+copy.offsetHeight+10, avail=Math.max(160,H-top);
-    const X0=855, X1=1415, Y0=228, Y1=880;
+    const X0=850, X1=1362, Y0=190, Y1=880;
     const k=Math.min(W/(X1-X0), avail/(Y1-Y0)), vw=W/k, vh=H/k, vx=(X0+X1)/2-vw/2, vy=Y1-vh;
     scene.setAttribute('viewBox',`${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
     scene.setAttribute('preserveAspectRatio','xMidYMid meet');
     // keep the yellow shape out from behind the buttons
     $('#yShape').setAttribute('transform',`translate(60 ${Math.max(0,(top+12)/k+vy-150).toFixed(1)})`);
   } else {
-    $('#yShape').removeAttribute('transform');
     scene.setAttribute('viewBox','0 0 1600 900');
     scene.setAttribute('preserveAspectRatio','xMidYMax slice');
     p1.style.opacity='';
+    // wide screens crop the top of the scene: keep the yellow shape below the menu so the links stay readable
+    const k=Math.max(W/1600,H/900), offY=H-900*k, shapeTop=(150-15)*k+offY;
+    $('#yShape').setAttribute('transform',`translate(0 ${Math.max(0,(104-shapeTop)/k).toFixed(1)})`);
   }
 }
 layout(); addEventListener('resize',layout);
@@ -529,6 +536,12 @@ function tear(){
   setT('tear',1,1600); torn=true;
 }
 sachet.addEventListener('click', tear);
+// links to this page (menu, product strip): back to the top, no reload
+document.querySelectorAll('a[href="/fries"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const m=$('#ddMenu'); if(m && !m.hidden){ m.hidden=true; $('.dd-btn').setAttribute('aria-expanded','false'); }
+  scrollTo({top:0,behavior:REDUCED?'auto':'smooth'});
+}));
 sachet.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tear(); } });
 
 loop(() => {
@@ -564,7 +577,7 @@ loop(() => {
   // the ketchup packet: corner tears off, squeeze, the ketchup lands in the dip dock
   const t=val('tear');
   const pk=pop(clamp(t/.2));
-  tearPiece.setAttribute('transform',`translate(${34*pk} ${-70*pk}) rotate(${50*pk} 60 -30)`);
+  tearPiece.setAttribute('transform',`translate(${-26*pk} ${46*pk}) rotate(${-55*pk} -60 30)`);   // the corner tears off and drops
   tearPiece.setAttribute('opacity', t<.35?1:0);
   const sq=hump((t-.18)/.5);
   sachetBody.setAttribute('transform',`scale(${1+.05*sq} ${1-.16*sq})`);
@@ -579,5 +592,6 @@ loop(() => {
 })();
 
 </script>
+<script src="site.js"></script>
 </body>
 </html>
