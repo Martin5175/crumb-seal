@@ -567,13 +567,16 @@ addEventListener('touchmove', e=>{
   if(tg.used || Math.abs(dy)<28 || Math.abs(dy)<Math.abs(dx)) return;
   tg.used=true; if(dy>0) fwdFull(); else backFull();
 }, {passive:false});
-addEventListener('touchend', ()=>{
+addEventListener('touchend', e=>{
   const tap=tg; tg=null;
+  // a tap on the logo: handle it right here, so phones never swallow it (and no second "click" follows)
+  if(tap && !tap.moved && now()-tap.t0<600 && tap.target.closest && tap.target.closest('#logoLink')){ if(e.cancelable) e.preventDefault(); logoAction(); return; }
   if(!tap || tap.moved || !tap.top || !atTop() || REDUCED || now()-tap.t0>600) return;
   if(tap.target.closest && tap.target.closest(NO_RIP)) return;
   ripAt(tap.x0,tap.y0, cur<=1 ? 26 : 14);      // a tap rips, like a click (welcome: more crumbs)
-});
+}, {passive:false});
 addEventListener('touchcancel', ()=>{ tg=null; });
+// (touchend above is not passive: it may cancel the click after a logo tap)
 addEventListener('keydown', e=>{
   if(!atTop() || e.target.closest('input,textarea,button,a')) return;
   const fwd=['ArrowDown','PageDown',' '].includes(e.key), back=['ArrowUp','PageUp'].includes(e.key);
@@ -584,13 +587,15 @@ addEventListener('keydown', e=>{
 
 /* ---- dots (home steps only) & logo ---- */
 for(let i=HOME_FIRST;i<=LAST;i++){ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Step '+(i-1)); b.onclick=()=>{ if(!atTop()) scrollTo({top:0,behavior:'smooth'}); goTo(i); }; dots.appendChild(b); }
-$('#logoLink').addEventListener('click', e=>{
-  e.preventDefault();
+/* the logo: on the welcome page it crunches, the seal lands, it flies up, then the finished home plays in.
+   Anywhere else on the page it takes you back up to the home. */
+function logoAction(){
   if(!atTop()) scrollTo({top:0, behavior:REDUCED?'auto':'smooth'});
   const wasWelcome=cur<HOME_FIRST;
   if(wasWelcome) goTo(HOME_FIRST);
-  setTimeout(()=>goTo(LAST), wasWelcome?1600:0);
-});
+  setTimeout(()=>goTo(LAST), wasWelcome?2200:0);
+}
+$('#logoLink').addEventListener('click', e=>{ e.preventDefault(); logoAction(); });
 
 /* ---- layout ---- */
 const LOGO_RATIO=144/880; let big={}, small={}, startFrac=.02, stacked=false;

@@ -5,6 +5,9 @@
 .site-head::before{content:"";position:absolute;left:0;right:0;top:0;height:88px;background:var(--blue);box-shadow:0 8px 24px rgba(14,30,92,.2);opacity:0;transition:opacity .25s;pointer-events:none}
 .scrolled .site-head::before{opacity:1}
 section.panel{scroll-margin-top:72px}
+/* the menu row spans the header: only its links take taps, so the logo under its empty part stays clickable */
+.site-head nav{pointer-events:none}
+.site-head nav > *{pointer-events:auto}
 
 /* ---------- Packaging: a plain dropdown ---------- */
 .dd-menu{background:#fff;border-radius:12px;padding:6px;min-width:220px;right:0;gap:2px;box-shadow:0 14px 34px rgba(14,30,92,.24),0 1px 2px rgba(14,30,92,.08)}
