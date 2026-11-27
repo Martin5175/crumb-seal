@@ -10,7 +10,7 @@ no build step. Built as a design preview; this repo is where it gets reviewed, f
 | `index.html` | Home (`/`). Welcome page (logo crunches, then the seal lands) → the bag travels to the house → lower sections: the seal up close, product showcase, contact, footer. |
 | `fries.html` | Fry Box (`/fries`). Fries cup on a steel counter: the seal rips, the lid opens, the ketchup packet tears open into the dip dock. |
 | `boxes.html` | Boxes & Bowls (`/boxes`; takeout box, salad bowl, carry carton). Kitchen pass with an order-ticket rail, one product per scroll. |
-| `ride.html` + `ride.js` | The ride (`/ride`): Counter to door as its own page. Three tap-to-play stop-motion cards: Seal it (the bag folds, the seal drops, the stamp), Ride it (wheels turn, the street goes by, km tick up, "0 bites so far"), Rip 2 Eat (the tab peels, the sticker rips up the middle). No story screen. |
+| `ride.html` + `ride.js` | The ride (`/ride`): Counter to door as its own page, reached from the home's "The ride" button and the footer (not in the top menu). Three tap-to-play stop-motion cards: Seal it (the bag folds, the seal drops, the stamp), Ride it (wheels turn, the street goes by, km tick up, "0 bites so far"), Rip 2 Eat (the tab peels, the sticker rips up the middle). No story screen. |
 | `site.css` + `site.js` | Shared by every page, loaded last: fixed header, plain Packaging dropdown, product showcase, clean in-page links, welcome-once-per-visit flag. |
 | `story.js` | Shared scroll and animation engine for `fries.html` and `boxes.html`. `index.html` has the same engine inline. |
 | `p2/` | Product photos (cut out, transparent). `p2/bag.webp` (the Typical Bag) is also the bag in the home scene and the share image. `sticker-curl.webp` is the sticker close-up. |
