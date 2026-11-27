@@ -24,8 +24,9 @@ no build step. Built as a design preview; this repo is where it gets reviewed, f
 - **Home steps:** 0 welcome · ½ logo crunch + seal · full scroll to home (with "First bite rights." and the house pin) · scroll 1: takeout line (tracking stretch, then the rest) · scroll 2: Rip 2 Eat, bag reaches the house, door opens, buttons.
 - **Welcome page:** a click or tap anywhere (not on a link/button) makes the rip first, then the logo crunches,
   the seal lands, the logo flies up and the finished home plays in (same as clicking the logo).
-- **Next button** (right side, a third down; replaces the old step dots): the Crumb Seal tile with a play
-  triangle on computers, a finger tap with no tile on touch screens. Welcome → home; then one step per press;
+- **Next button** (replaces the old step dots): on computers the Crumb Seal tile with a play triangle, right
+  side a third down, on every story step. On touch screens a finger tap with no tile, bottom-center, on the
+  welcome page only (it goes when the welcome page goes). Welcome → home; then one step per press;
   at the last step it scrolls on to the lower sections.
 - The welcome page plays once per visit (`sessionStorage` `cs-visited`, set by reaching the home or opening any other page). After that, `/` opens the finished home.
 - **Crumbs:** a few follow the cursor on the welcome page only. A click on the first screen makes the sticker-style rip with crumbs. Nothing like that below the first screen.
@@ -55,9 +56,9 @@ no build step. Built as a design preview; this repo is where it gets reviewed, f
    `_gotcha` is Formspree's spam honeypot and `_subject` sets the email subject.
 2. ~~Horizon Alumni seal preview script~~ done: `seal-embed.js` removed; the footer block loads the seal
    from horizonnavy.com by itself. Keep the Horizon Alumni block exactly as it is.
-3. Favicon (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`), share image (`og-image.png`,
-   1200×630) and page descriptions are in. **Still needed:** once the domain is live, make `og:image`
-   an absolute URL (`https://<domain>/og-image.png`) and add `og:url` and `<link rel="canonical">`.
+3. ~~Share image and addresses~~ done: favicon (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`),
+   share image (`https://crumbseal.net/og-image.png`, 1200×630), page descriptions, `og:url` and
+   `<link rel="canonical">` on every page (domain: `crumbseal.net`).
 4. Review accessibility (keyboard: arrows/space step through the story; the ketchup packet is a focusable button). Phones are done; check on a real iPhone and Android once live.
 5. Deploy as a static site (for example Vercel, the same as the Horizon Navy site: no build command, output directory `/`).
    Domain DNS is on Cloudflare: use the records Vercel shows, with the proxy off (DNS only). Live on Vercel; every push to `main` deploys.
