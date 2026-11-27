@@ -266,8 +266,14 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .play{display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;background:none;position:relative;-webkit-tap-highlight-color:transparent}
 .play svg{display:block;width:100%;height:auto}
 .play:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.tapme{position:absolute;left:12px;bottom:12px;background:rgba(14,30,92,.82);color:#fff;font:800 13px/1 Inter,sans-serif;padding:8px 12px;border-radius:999px;display:flex;gap:7px;align-items:center;pointer-events:none}
-.tapme::before{content:"";width:0;height:0;border-left:8px solid var(--yellow);border-top:5px solid transparent;border-bottom:5px solid transparent}
+/* the play button: a yellow tile with a bite out of the corner and crumbs flying off, like the logo's C */
+.playmark{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;overflow:visible}
+.playmark svg{width:100%;height:100%;overflow:visible}
+.play:hover .playmark{transform:scale(1.07)}
+.play.playing .playmark{visibility:hidden}
+.play.back .playmark{animation:pmPop .5s steps(1) both}
+@keyframes pmPop{0%{transform:scale(.35)}17%{transform:scale(1.25)}34%{transform:scale(.88)}50%{transform:scale(1.06)}67%,100%{transform:scale(1)}}
+@media (max-width:600px){ .playmark{width:72px;height:72px;margin:-36px 0 0 -36px} }
 .rcard .n{font-family:'Russo One';font-size:20px;color:var(--blue);padding:4px 12px 0}
 .rcard h3{font-size:34px;color:var(--blue);padding:0 12px}
 .rcard p{margin:0;font-size:18px;line-height:1.5;padding:0 12px}
@@ -315,7 +321,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <g id="s1sticker" opacity="0"><rect x="150" y="84" width="20" height="44" fill="#2350F0"/><rect x="150" y="128" width="20" height="34" fill="#FFD12E"/><path d="M150,162 h20 v6 l-4,4 h-16z" fill="#FFD12E"/><rect x="155" y="146" width="10" height="8" rx="1.5" fill="none" stroke="#2350F0" stroke-width="2.4"/></g>
   <g id="s1stamp" opacity="0"><circle cx="160" cy="104" r="7" fill="#FFFDF6"/><circle cx="160" cy="104" r="5" fill="none" stroke="#2350F0" stroke-width="1" stroke-dasharray="1.6 1.6"/><path d="M146,92 l-5,-5 M174,92 l5,-5 M160,90 v-7" stroke="#0E1E5C" stroke-width="2.4" stroke-linecap="round"/></g>
   <g id="s1badge" opacity="0"><rect x="222" y="62" width="86" height="28" rx="14" fill="#0E1E5C"/><text x="265" y="81" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="13" fill="#FFFDF6">Sealed ✓</text></g>
-</svg><span class="tapme"><span><span class="tapword">Tap</span> to seal</span></span></button>
+</svg><span class="playmark" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><mask id="pm1" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="80"><rect width="80" height="80" fill="#fff"/><circle cx="64" cy="12" r="11" fill="#000"/><circle cx="68" cy="25" r="8" fill="#000"/></mask></defs><rect x="8" y="8" width="64" height="64" rx="20" fill="#0E1E5C" opacity=".28" transform="translate(0 5)" mask="url(#pm1)"/><rect x="8" y="8" width="64" height="64" rx="20" fill="#FFD12E" mask="url(#pm1)"/><path d="M33,27 L53,40 L33,53 Z" fill="#2350F0" stroke="#2350F0" stroke-width="5" stroke-linejoin="round"/><rect x="66" y="2" width="6" height="6" rx="1.8" fill="#FFD12E" transform="rotate(18 69 5)"/><rect x="74" y="12" width="4.5" height="4.5" rx="1.4" fill="#FFFDF6" transform="rotate(-22 76 14)"/><rect x="58" y="-1" width="3.5" height="3.5" rx="1" fill="#3ED6A0" transform="rotate(40 60 1)"/></svg></span></button>
           <div class="n">01</div><h3>Seal it</h3>
           <p>The kitchen folds the bag, sticks the seal across the fold and stamps the circle.</p>
         </div>
@@ -338,7 +344,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <g id="s2w1" transform="translate(110 172)"><circle r="17" fill="#0E1E5C"/><circle r="8" fill="#FFFDF6"/><path d="M-8,0 H8 M0,-8 V8" stroke="#0E1E5C" stroke-width="2.4"/></g>
   <g id="s2w2" transform="translate(220 172)"><circle r="17" fill="#0E1E5C"/><circle r="8" fill="#FFFDF6"/><path d="M-8,0 H8 M0,-8 V8" stroke="#0E1E5C" stroke-width="2.4"/></g>
   <g id="s2pill"><rect x="12" y="12" width="176" height="30" rx="15" fill="#0E1E5C"/><text x="26" y="32" font-family="Inter,sans-serif" font-weight="800" font-size="13" fill="#FFFDF6"><tspan fill="#FFD12E">0 bites</tspan> so far · <tspan id="s2km">0.0</tspan> km</text></g>
-</svg><span class="tapme"><span><span class="tapword">Tap</span> to ride</span></span></button>
+</svg><span class="playmark" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><mask id="pm2" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="80"><rect width="80" height="80" fill="#fff"/><circle cx="64" cy="12" r="11" fill="#000"/><circle cx="68" cy="25" r="8" fill="#000"/></mask></defs><rect x="8" y="8" width="64" height="64" rx="20" fill="#0E1E5C" opacity=".28" transform="translate(0 5)" mask="url(#pm2)"/><rect x="8" y="8" width="64" height="64" rx="20" fill="#FFD12E" mask="url(#pm2)"/><path d="M33,27 L53,40 L33,53 Z" fill="#2350F0" stroke="#2350F0" stroke-width="5" stroke-linejoin="round"/><rect x="66" y="2" width="6" height="6" rx="1.8" fill="#FFD12E" transform="rotate(18 69 5)"/><rect x="74" y="12" width="4.5" height="4.5" rx="1.4" fill="#FFFDF6" transform="rotate(-22 76 14)"/><rect x="58" y="-1" width="3.5" height="3.5" rx="1" fill="#3ED6A0" transform="rotate(40 60 1)"/></svg></span></button>
           <div class="n">02</div><h3>Ride it</h3>
           <p>Zero bites in transit. A numbered seal shows if anyone got in on the way.</p>
         </div>
@@ -366,7 +372,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <g id="s3tab"><path d="M134,190 H186 V202 L178,210 H142 L134,202 Z" fill="#FFD12E"/><text x="160" y="204" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="8" fill="#2350F0">RIP 2 EAT</text></g>
   <g id="s3crumbs"></g>
   <g id="s3badge" opacity="0"><rect x="12" y="12" width="196" height="30" rx="15" fill="#0E1E5C"/><text x="110" y="32" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="13" fill="#FFFDF6">You’re the first one in.</text></g>
-</svg><span class="tapme"><span><span class="tapword">Tap</span> to rip</span></span></button>
+</svg><span class="playmark" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><mask id="pm3" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="80"><rect width="80" height="80" fill="#fff"/><circle cx="64" cy="12" r="11" fill="#000"/><circle cx="68" cy="25" r="8" fill="#000"/></mask></defs><rect x="8" y="8" width="64" height="64" rx="20" fill="#0E1E5C" opacity=".28" transform="translate(0 5)" mask="url(#pm3)"/><rect x="8" y="8" width="64" height="64" rx="20" fill="#FFD12E" mask="url(#pm3)"/><path d="M33,27 L53,40 L33,53 Z" fill="#2350F0" stroke="#2350F0" stroke-width="5" stroke-linejoin="round"/><rect x="66" y="2" width="6" height="6" rx="1.8" fill="#FFD12E" transform="rotate(18 69 5)"/><rect x="74" y="12" width="4.5" height="4.5" rx="1.4" fill="#FFFDF6" transform="rotate(-22 76 14)"/><rect x="58" y="-1" width="3.5" height="3.5" rx="1" fill="#3ED6A0" transform="rotate(40 60 1)"/></svg></span></button>
           <div class="n">03</div><h3>Rip 2 Eat</h3>
           <p>Pull the tab, then rip up the middle. You’re the first one in.</p>
         </div>

@@ -21,14 +21,15 @@
       if (c.t0 < 0) continue;
       const k = REDUCED ? 1 : clamp((now()-c.t0)/c.dur);
       c.draw(k, c);
-      if (k < 1) busy = true; else c.t0 = -1;
+      if (k < 1) busy = true;
+      else { c.t0 = -1; c.btn.classList.remove('playing'); c.btn.classList.add('back'); setTimeout(() => c.btn.classList.remove('back'), 600); }
     }
     if (busy) setTimeout(tick, 1000/FPS); else ticking = false;
   }
   function card(btn, dur, draw, init){
-    const c = {t0:-1, dur, draw, frame:0};
+    const c = {t0:-1, dur, draw, frame:0, btn:$(btn)};
     cards.push(c); if (init) init(c); draw(0, c);
-    $(btn).addEventListener('click', () => { c.t0 = now(); c.frame = 0; if (!ticking) { ticking = true; tick(); } });
+    c.btn.addEventListener('click', () => { c.t0 = now(); c.frame = 0; c.btn.classList.remove('back'); c.btn.classList.add('playing'); if (!ticking) { ticking = true; tick(); } });
     return c;
   }
 
