@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crumb Seal · Fry Box</title>
+<meta name="description" content="The Crumb Seal Fry Box: fries ride sealed, then one rip opens the lid and the ketchup docks right in. Zero bites in transit.">
+<meta name="theme-color" content="#2350F0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crumb Seal">
+<meta property="og:title" content="Crumb Seal · Fry Box">
+<meta property="og:description" content="The Crumb Seal Fry Box: fries ride sealed, then one rip opens the lid and the ketchup docks right in. Zero bites in transit.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A takeout bag closed with a Crumb Seal sticker: First bite rights.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 
 @font-face{font-family:'Russo One';src:url(fonts/russo.woff2) format('woff2');font-display:swap}
@@ -303,14 +317,16 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
           <p class="lead">Packaging for kitchens that want the order to arrive the way it left. Tell us what you pack and we’ll get back to you.</p>
         </div>
         <div id="contactWrap">
-          <form class="box" id="contact" novalidate>
+          <form class="box" id="contact" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="New Crumb Seal enquiry">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
             <label>Your name<input name="name" autocomplete="name" required></label>
             <label>Restaurant or kitchen<input name="kitchen" autocomplete="organization" required></label>
             <label>Email<input name="email" type="email" autocomplete="email" required></label>
             <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
-            <label class="full">What do you pack?<textarea name="msg" placeholder="Burgers, fries, bowls… roughly how many orders a week?"></textarea></label>
+            <label class="full">What do you pack?<textarea name="message" placeholder="Burgers, fries, bowls… roughly how many orders a week?"></textarea></label>
             <button type="submit">Get Crumb Seal for your kitchen</button>
-            <p class="formnote">Preview: this form doesn’t send anything yet.</p>
+            <p class="formnote" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -358,8 +374,6 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
   <a href="https://www.horizonnavy.com/horizon-alumni">We're a proud Horizon Alumni graduate. Our marketing was built with Horizon Navy.</a>
 </div>
 <script async src="https://www.horizonnavy.com/seal/embed.js"></script>
-<!-- Preview only: the line above can't load horizonnavy.com inside this preview, so a copy of the same script is loaded here. Leave this out on the real site. -->
-<script async src="seal-embed.js"></script>
       </div>
     </footer>
   </div>
@@ -383,14 +397,24 @@ nav a.ni{text-decoration:none;font-weight:700;font-size:16px}
     });
   }
   const form=document.getElementById('contact');
-  if(form) form.addEventListener('submit', e=>{
+  if(form) form.addEventListener('submit', async e=>{
     e.preventDefault();
     const bad=[...form.querySelectorAll('[required]')].find(i=>!i.value.trim() || (i.type==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)));
     if(bad){ bad.focus(); bad.style.borderColor='#C2410C'; return; }
+    const btn=form.querySelector('button[type="submit"]'), note=form.querySelector('.formnote'), label=btn.textContent;
+    btn.disabled=true; btn.textContent='Sending…'; note.textContent='';
+    try{
+      const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+      if(!r.ok) throw new Error(r.status);
+    }catch(err){
+      btn.disabled=false; btn.textContent=label;
+      note.textContent='That didn’t send. Check your connection and try again.';
+      return;
+    }
     const box=document.createElement('div'); box.className='thanks';
     const h=document.createElement('h3'); h.textContent='Thanks, '+form.elements.name.value.trim().split(' ')[0]+'.';
-    const p=document.createElement('p'); p.textContent='Got it. We’ll get back to you about packaging for '+form.elements.kitchen.value.trim()+'. (Preview only: nothing was sent.)';
-    box.append(h,p); document.getElementById('contactWrap').replaceChildren(box);
+    const p=document.createElement('p'); p.textContent='Got it. We’ll get back to you about packaging for '+form.elements.kitchen.value.trim()+'.';
+    box.append(h,p); document.getElementById('contactWrap').replaceChildren(box); box.tabIndex=-1; box.focus();
   });
 })();
 

@@ -13,6 +13,7 @@ no build step. Built as a design preview; this repo is where it gets reviewed, f
 | `story.js` | Shared scroll and animation engine for `fries.html` and `boxes.html`. `index.html` has the same engine inline. |
 | `p2/` | Product photos (cut out, transparent). `bag-sealed.webp` is the bag in the home scene, `sticker-curl.webp` the sticker close-up. |
 | `fonts/` | Russo One + Inter, self-hosted. |
+| `favicon.svg`, `og-image.png` | Icon (the bitten C from the logo) and the social share image. |
 
 ## How the motion works (keep these rules)
 
@@ -24,11 +25,18 @@ no build step. Built as a design preview; this repo is where it gets reviewed, f
 
 ## Before publishing: to do
 
-1. **Contact form** (`#contact`, on every page) only shows a thank-you; it sends nothing. Connect it to a real form endpoint or email service, and remove the "Preview: this form doesn't send anything yet." note.
-2. **Horizon Alumni seal** (footer): keep the Horizon Alumni block exactly as it is. Delete the extra preview-only line under it (`<script async src="seal-embed.js"></script>` and its comment), and delete `seal-embed.js`. On the real site the block loads the seal from horizonnavy.com by itself.
-3. Add favicon, social share image, page descriptions (meta tags).
+1. **Contact form** (`#contact`, on every page) posts to Formspree with `fetch` and shows the thank-you only
+   when Formspree accepts it (otherwise an error under the button). **Still needed:** replace
+   `YOUR_FORM_ID` in the form's `action` in `index.html`, `fries.html` and `boxes.html` with the real
+   Formspree form ID. `_gotcha` is Formspree's spam honeypot and `_subject` sets the email subject.
+2. ~~Horizon Alumni seal preview script~~ done: `seal-embed.js` removed; the footer block loads the seal
+   from horizonnavy.com by itself. Keep the Horizon Alumni block exactly as it is.
+3. Favicon (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`), share image (`og-image.png`,
+   1200×630) and page descriptions are in. **Still needed:** once the domain is live, make `og:image`
+   an absolute URL (`https://<domain>/og-image.png`) and add `og:url` and `<link rel="canonical">`.
 4. Review accessibility (keyboard: arrows/space step through the story; the ketchup packet is a focusable button) and test on phones (touch swipes step the story).
 5. Deploy as a static site (for example Vercel, the same as the Horizon Navy site: no build command, output directory `/`).
+   Domain DNS is on Cloudflare: use the records Vercel shows, with the proxy off (DNS only).
 
 ## Brand
 
