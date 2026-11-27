@@ -62,7 +62,12 @@ nav a.btn:hover{text-decoration:none;background:#fff}
 #nextBtn .nb-touch{display:none}
 #nextBtn:hover .nb-seal{transform:scale(1.07)}
 #nextBtn:focus-visible{outline:3px solid var(--mint);outline-offset:4px;border-radius:20px}
-@media (hover:none),(pointer:coarse){ #nextBtn{width:58px;height:58px} #nextBtn .nb-seal{display:none} #nextBtn .nb-touch{display:block} }
+@media (hover:none),(pointer:coarse){
+  #nextBtn{width:58px;height:58px} #nextBtn .nb-seal{display:none} #nextBtn .nb-touch{display:block}
+  /* touch screens: the finger sits bottom-center on the welcome page only, and goes with it */
+  #stage #dots{left:50%;right:auto;top:auto;bottom:15%;transform:translateX(-50%)}
+  #dots.gone{visibility:hidden}
+}
 
 #copy{position:absolute;left:6vw;top:17vh;max-width:min(560px,44vw);z-index:4;display:flex;flex-direction:column;gap:20px;pointer-events:none}
 #copy .kicker{font-weight:800;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow)}
@@ -511,6 +516,7 @@ function apply(prev){
   setT('rip',  cur>=4?1:0, 1300);
   setT('done', cur>=4?1:0, 900, cur>=4?900:0);
   if(cur>=1 && prev===0) setTimeout(burstFromBite, REDUCED?0:120);
+  $('#dots').classList.toggle('gone', cur>0);   // (hidden after the welcome page on touch screens only, see CSS)
   nextBtn.setAttribute('aria-label', cur===0 ? 'Start: open the home page' : cur===LAST ? 'Scroll down' : 'Next step');
 }
 function goTo(i){
