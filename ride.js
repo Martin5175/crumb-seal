@@ -33,6 +33,15 @@
     return c;
   }
 
+  /* desktop: the play button shows only while the mouse is over a picture, and follows the mouse */
+  document.querySelectorAll('.play').forEach(btn => {
+    const move = e => { if (e.pointerType !== 'mouse') return; const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--mx', (e.clientX - r.left) + 'px'); btn.style.setProperty('--my', (e.clientY - r.top) + 'px'); };
+    btn.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; move(e); btn.classList.add('hovering'); });
+    btn.addEventListener('pointermove', move);
+    btn.addEventListener('pointerleave', () => btn.classList.remove('hovering'));
+  });
+
   /* 01 Seal it: the top folds down, the seal drops across the fold, the stamp thunks, "Sealed ✓" */
   const flap=$('s1flap'), face=$('s1flapFace'), inside=$('s1inside'), crease=$('s1crease'), sticker=$('s1sticker'), stamp=$('s1stamp'), badge1=$('s1badge');
   card('play1', 2600, k => {
