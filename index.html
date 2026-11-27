@@ -55,9 +55,14 @@ nav a.btn:hover{text-decoration:none;background:#fff}
 
 
 #dots{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:6}
-#dots button{width:12px;height:12px;border-radius:3px;border:2px solid var(--cream);background:transparent;padding:0;cursor:pointer;opacity:.75}
-#dots button[aria-current="step"]{background:var(--yellow);border-color:var(--yellow);opacity:1}
-#dots button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+/* the "next" button on the right: the Crumb Seal tile (computer) or a finger tap with no tile (touch) */
+#dots{top:31%}
+#nextBtn{width:66px;height:66px;padding:0;border:0;background:none;cursor:pointer;display:block;-webkit-tap-highlight-color:transparent}
+#nextBtn svg{width:100%;height:100%;overflow:visible;display:block}
+#nextBtn .nb-touch{display:none}
+#nextBtn:hover .nb-seal{transform:scale(1.07)}
+#nextBtn:focus-visible{outline:3px solid var(--mint);outline-offset:4px;border-radius:20px}
+@media (hover:none),(pointer:coarse){ #nextBtn{width:58px;height:58px} #nextBtn .nb-seal{display:none} #nextBtn .nb-touch{display:block} }
 
 #copy{position:absolute;left:6vw;top:17vh;max-width:min(560px,44vw);z-index:4;display:flex;flex-direction:column;gap:20px;pointer-events:none}
 #copy .kicker{font-weight:800;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow)}
@@ -209,7 +214,6 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .site-foot{padding:52px 20px 40px}
 }
 .dd-ico{display:none}
-@media (max-aspect-ratio: 9/10), (max-width: 600px){ #dots{display:none} }
 /* small phones: Packaging becomes a square menu button */
 @media (max-width: 374px){
   nav{gap:10px}
@@ -281,7 +285,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="ctas fade" id="ctas"><a class="cta" href="#closeup">See the seal</a><a class="cta ghost" href="#kitchens">For kitchens</a></div>
   </div>
 
-  <div id="dots" role="group" aria-label="Story steps"></div>
+  <div id="dots"><button id="nextBtn" type="button" aria-label="Next"><svg class="nb-seal" viewBox="0 0 80 80" aria-hidden="true"><defs><mask id="nbm" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="80"><rect width="80" height="80" fill="#fff"/><circle cx="64" cy="12" r="11" fill="#000"/><circle cx="68" cy="25" r="8" fill="#000"/></mask></defs><rect x="8" y="8" width="64" height="64" rx="20" fill="#0E1E5C" opacity=".28" transform="translate(0 5)" mask="url(#nbm)"/><rect x="8" y="8" width="64" height="64" rx="20" fill="#FFD12E" mask="url(#nbm)"/><path d="M33,27 L53,40 L33,53 Z" fill="#2350F0" stroke="#2350F0" stroke-width="5" stroke-linejoin="round"/><rect x="66" y="2" width="6" height="6" rx="1.8" fill="#FFD12E" transform="rotate(18 69 5)"/><rect x="74" y="12" width="4.5" height="4.5" rx="1.4" fill="#FFFDF6" transform="rotate(-22 76 14)"/><rect x="58" y="-1" width="3.5" height="3.5" rx="1" fill="#3ED6A0" transform="rotate(40 60 1)"/></svg><svg class="nb-touch" viewBox="0 0 80 80" aria-hidden="true"><path d="M24,26 a10,10 0 0 1 20,0" fill="none" stroke="#FFD12E" stroke-width="3.4" stroke-linecap="round"/><path d="M18,26 a16,16 0 0 1 32,0" fill="none" stroke="#FFD12E" stroke-width="3.4" stroke-linecap="round" opacity=".5"/><path d="M30,28 a4,4 0 0 1 8,0 v11 l9,1.6 a5,5 0 0 1 4,5.6 l-1.6,9.4 a6,6 0 0 1 -5.9,5 h-9.6 a6,6 0 0 1 -4.8,-2.4 l-7.2,-9.6 a3.4,3.4 0 0 1 5,-4.6 l3.1,3 Z" fill="#FFFDF6"/></svg></button></div>
 </div>
 
 <header class="site-head">
@@ -469,7 +473,7 @@ const STACK = matchMedia('(max-aspect-ratio: 9/10), (max-width: 600px)');
 const NO_RIP = 'a,button,input,textarea,label,nav,header,[role=button]';
 const $ = s => document.querySelector(s);
 const stage=$('#stage'), logoWrap=$('#logoWrap'), scene=$('#scene'), route=$('#route');
-const bag=$('#bag'), disc=$('#bagDisc'), dots=$('#dots');
+const bag=$('#bag'), disc=$('#bagDisc'), nextBtn=$('#nextBtn');
 
 /* ---- the sequence ----
    0 welcome · 1 logo crunched+sealed (½) · 2 home + "First bite rights" + pin (½: welcome→home is one full scroll)
@@ -507,9 +511,7 @@ function apply(prev){
   setT('rip',  cur>=4?1:0, 1300);
   setT('done', cur>=4?1:0, 900, cur>=4?900:0);
   if(cur>=1 && prev===0) setTimeout(burstFromBite, REDUCED?0:120);
-  dots.style.opacity = cur>=2 ? 1 : 0;
-  dots.style.pointerEvents = cur>=2 ? 'auto' : 'none';
-  dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current', i+HOME_FIRST===cur?'step':'false'));
+  nextBtn.setAttribute('aria-label', cur===0 ? 'Start: open the home page' : cur===LAST ? 'Scroll down' : 'Next step');
 }
 function goTo(i){
   i=Math.max(floor, Math.min(LAST, i));
@@ -574,6 +576,7 @@ addEventListener('touchend', e=>{
   if(!tap || tap.moved || !tap.top || !atTop() || REDUCED || now()-tap.t0>600) return;
   if(tap.target.closest && tap.target.closest(NO_RIP)) return;
   ripAt(tap.x0,tap.y0, cur<=1 ? 26 : 14);      // a tap rips, like a click (welcome: more crumbs)
+  if(cur===0) setTimeout(startHome, 380);      // welcome: the rip first, then on to the home
 }, {passive:false});
 addEventListener('touchcancel', ()=>{ tg=null; });
 // (touchend above is not passive: it may cancel the click after a logo tap)
@@ -585,10 +588,19 @@ addEventListener('keydown', e=>{
   if(fwd){ if(cur===LAST) release(); else goTo(cur+1); } else goTo(cur-1);
 });
 
-/* ---- dots (home steps only) & logo ---- */
-for(let i=HOME_FIRST;i<=LAST;i++){ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Step '+(i-1)); b.onclick=()=>{ if(!atTop()) scrollTo({top:0,behavior:'smooth'}); goTo(i); }; dots.appendChild(b); }
+/* ---- the next button (right side) & logo ---- */
+nextBtn.addEventListener('click', ()=>{
+  if(!atTop()){ scrollTo({top:0,behavior:REDUCED?'auto':'smooth'}); return; }
+  if(cur===0) return startHome();
+  fwdFull();
+});
 /* the logo: on the welcome page it crunches, the seal lands, it flies up, then the finished home plays in.
    Anywhere else on the page it takes you back up to the home. */
+let starting=false;
+function startHome(){                       // from the welcome page: logo crunch + seal, fly up, then the finished home
+  if(starting || cur!==0) return; starting=true;
+  logoAction();
+}
 function logoAction(){
   if(!atTop()) scrollTo({top:0, behavior:REDUCED?'auto':'smooth'});
   const wasWelcome=cur<HOME_FIRST;
@@ -687,7 +699,10 @@ addEventListener('pointerdown', e=>{
   if(e.pointerType!=='mouse' || e.button!==0 || REDUCED || !atTop()) return;   // nothing below the home screen; touch rips on tap
   if(e.target.closest(NO_RIP+',#bag')) return;
   ripAt(e.clientX,e.clientY, cur<=1 ? 26 : 14);               // welcome: more crumbs jump out
+  if(cur===0) setTimeout(startHome, 380);                     // welcome: the rip first, then on to the home
 });
+// reduced motion: no rip, but a click anywhere on the welcome page still opens the home
+addEventListener('click', e=>{ if(REDUCED && cur===0 && atTop() && !e.target.closest(NO_RIP)) startHome(); });
 
 /* ---- drag the bag ---- */
 let drag=null, dragOff={x:0,y:0};

@@ -22,6 +22,11 @@ no build step. Built as a design preview; this repo is where it gets reviewed, f
 - **Stop-motion look:** everything animates at 12 frames per second (`FPS = 12`), with a stepped "pop" curve. Nothing moves on its own when the visitor is idle.
 - **Locked story steps:** on each page's first screen, one scroll gesture = one step, never more. A full scroll can cover two half steps. After the last step, the next scroll releases the page and the lower sections scroll normally (native, fast). Scroll distances are the `POS` arrays.
 - **Home steps:** 0 welcome · ½ logo crunch + seal · full scroll to home (with "First bite rights." and the house pin) · scroll 1: takeout line (tracking stretch, then the rest) · scroll 2: Rip 2 Eat, bag reaches the house, door opens, buttons.
+- **Welcome page:** a click or tap anywhere (not on a link/button) makes the rip first, then the logo crunches,
+  the seal lands, the logo flies up and the finished home plays in (same as clicking the logo).
+- **Next button** (right side, a third down; replaces the old step dots): the Crumb Seal tile with a play
+  triangle on computers, a finger tap with no tile on touch screens. Welcome → home; then one step per press;
+  at the last step it scrolls on to the lower sections.
 - The welcome page plays once per visit (`sessionStorage` `cs-visited`, set by reaching the home or opening any other page). After that, `/` opens the finished home.
 - **Crumbs:** a few follow the cursor on the welcome page only. A click on the first screen makes the sticker-style rip with crumbs. Nothing like that below the first screen.
 - **The rip shape:** two torn, toothed edges that open in the middle and run toward each other at the ends but never meet (no closed or rounded ends; a gap always shows). Same drawing in `index.html` and `story.js`.
